@@ -57,8 +57,6 @@ present it as a passing run.
    `LIBS` is optional. The helper creates the executable with its `main()`, links doctest, enables the
    warnings, and registers every test case with CTest as `<NAME>/<test case>`.
 
-Write test names and assertion messages in English, like the rest of the repository.
-
 ## Report
 
 State the preset, the command, and the counts CTest prints (passed, failed, not run). For each
