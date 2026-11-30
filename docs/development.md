@@ -74,8 +74,8 @@ measurements: #32.
 A module is declared with one CMake function, which builds it in the engine's
 [build mode](architecture.md#build-modes).
 
-`aether_add_module()` (`cmake/helpers/AetherModule.cmake`) is the public one,
-for the content of a project and for plugins:
+`aether_add_module()` (`cmake/helpers/PublicEngineModule.cmake`) is the public
+one, for the content of a project and for plugins:
 
 ```cmake
 aether_add_module(
@@ -98,8 +98,8 @@ aether_add_module(
   `target_link_libraries()` does; linking an engine module brings the
   [build profile](#build-profiles).
 
-`aether_add_engine_module()` (`cmake/helpers/EngineModule.cmake`) declares a
-module of the engine, in `sources/<module>/`:
+`aether_add_engine_module()` (`cmake/helpers/PrivateEngineModule.cmake`)
+declares a module of the engine, in `sources/<module>/`:
 
 ```cmake
 aether_add_engine_module(core SOURCES src/logger.cpp PUBLIC glm::glm)

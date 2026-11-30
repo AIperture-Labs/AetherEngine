@@ -21,7 +21,7 @@ include(BuildProfile)
 include(CompilerWarnings)
 include(CompileCommands)
 include(Coverage)
-include(EngineModule)
+include(PrivateEngineModule)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
