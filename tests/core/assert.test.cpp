@@ -24,7 +24,7 @@ struct Run
 
 // doctest has no death tests: the helper executable fails in a child process, whose stderr (the console sink)
 // goes to a file. std::system and the 2> redirection are the same on Linux and Windows.
-Run runHelper(const std::string &mode)
+Run runHelper(const std::string& mode)
 {
     const auto output  = std::filesystem::temp_directory_path() / ("aether_assert_" + mode + ".log");
     const auto command = std::format(R"("{}" {} 2> "{}")", AETHER_ASSERT_HELPER, mode, output.generic_string());

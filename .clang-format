@@ -52,7 +52,7 @@ AlignTrailingComments: true
 
 # Pointers & references
 PointerAlignment: Right
-ReferenceAlignment: Right
+ReferenceAlignment: Left  # lvalue reference: the & belongs to the type (int& r)
 
 # Preprocessor directives indentation: indent directives according to surrounding code
 # Options: None, AfterHash, BeforeHash

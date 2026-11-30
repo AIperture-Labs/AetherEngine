@@ -20,7 +20,7 @@ struct Dispatcher
     std::vector<std::shared_ptr<ISink>> sinks;
 };
 
-Dispatcher &dispatcher()
+Dispatcher& dispatcher()
 {
     static Dispatcher instance;
     return instance;
@@ -49,7 +49,7 @@ std::string_view toString(ESeverity severity)
 class ConsoleSink final : public ISink
 {
 public:
-    void write(const LogRecord &record) override
+    void write(const LogRecord& record) override
     {
         std::clog << formatRecord(record) << '\n';
     }
@@ -67,7 +67,7 @@ public:
     {
     }
 
-    void write(const LogRecord &record) override
+    void write(const LogRecord& record) override
     {
         m_file << formatRecord(record) << '\n';
     }
@@ -85,29 +85,29 @@ private:
 
 void addSink(std::shared_ptr<ISink> sink)
 {
-    auto &[mutex, sinks] = dispatcher();
+    auto& [mutex, sinks] = dispatcher();
     const std::scoped_lock lock(mutex);
     sinks.push_back(std::move(sink));
 }
 
-void removeSink(const std::shared_ptr<ISink> &sink)
+void removeSink(const std::shared_ptr<ISink>& sink)
 {
-    auto &[mutex, sinks] = dispatcher();
+    auto& [mutex, sinks] = dispatcher();
     const std::scoped_lock lock(mutex);
     std::erase(sinks, sink);
 }
 
 void submit(LogRecord record)
 {
-    auto &[mutex, sinks] = dispatcher();
+    auto& [mutex, sinks] = dispatcher();
     const std::scoped_lock lock(mutex);
-    for (const auto &sink : sinks)
+    for (const auto& sink : sinks)
     {
         sink->write(record);
     }
     if (record.severity == ESeverity::Fatal)
     {
-        for (const auto &sink : sinks)
+        for (const auto& sink : sinks)
         {
             sink->flush();
         }
@@ -116,15 +116,15 @@ void submit(LogRecord record)
 
 void flush()
 {
-    auto &[mutex, sinks] = dispatcher();
+    auto& [mutex, sinks] = dispatcher();
     const std::scoped_lock lock(mutex);
-    for (const auto &sink : sinks)
+    for (const auto& sink : sinks)
     {
         sink->flush();
     }
 }
 
-std::string formatRecord(const LogRecord &record)
+std::string formatRecord(const LogRecord& record)
 {
     const std::string_view path = record.location.file_name();
     // npos + 1 wraps to 0: a path without a directory is kept whole.
@@ -143,7 +143,7 @@ std::shared_ptr<ISink> makeConsoleSink()
     return std::make_shared<ConsoleSink>();
 }
 
-Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path &path)
+Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path& path)
 {
     std::ofstream file(path);
     if (!file)

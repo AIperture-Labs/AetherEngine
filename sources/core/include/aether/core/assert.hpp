@@ -19,10 +19,10 @@ namespace aether::core {
 [[noreturn]]
 AETHER_CORE_API void assertionFailed(std::string_view     expression,
                                      std::source_location location,
-                                     const std::string   &message = {});
+                                     const std::string&   message = {});
 
 template <typename... TArgs>
-std::string formatMessage(std::format_string<TArgs...> format, TArgs &&...args)
+std::string formatMessage(std::format_string<TArgs...> format, TArgs&&...args)
 {
     return std::format(format, std::forward<TArgs>(args)...);
 }

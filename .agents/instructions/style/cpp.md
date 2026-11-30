@@ -8,7 +8,8 @@ truth: never edit them to make code pass.
 - Four spaces for indentation, no tabs, lines up to 120 characters.
 - Allman braces for classes, structs, functions and control statements;
   `else` on its own line. Never a one-line `if`, loop, block or function.
-- Pointer and reference sign bind to the name: `const char *name`.
+- The pointer sign binds to the name (`const char *name`); the lvalue reference sign binds to the
+  type (`const std::string& name`).
 - Attributes (`[[nodiscard]]`, `[[maybe_unused]]`...) go on their own line,
   above the declaration.
 - Namespaces `aether::<module>`, closed with `}  // namespace aether::<module>`.
