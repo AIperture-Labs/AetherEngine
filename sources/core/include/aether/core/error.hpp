@@ -5,8 +5,10 @@
 #pragma once
 
 #include <expected>
+#include <format>
 #include <source_location>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace aether::core {
@@ -41,4 +43,27 @@ inline std::unexpected<Error> makeError(EErrorCode           code,
     return std::unexpected<Error>(Error{.code = code, .message = std::move(message), .location = location});
 }
 
+// The enumerator's name, e.g. "NotFound".
+[[nodiscard]]
+constexpr std::string_view toString(EErrorCode code) noexcept
+{
+    // TODO-HUMAN: return the name of each enumerator with an exhaustive switch, then remove this comment and the cast.
+    static_cast<void>(code);
+    return {};
+}
+
 }  // namespace aether::core
+
+// Formats an Error as "<code>: <message> (<file name>:<line>)", e.g. "NotFound: shader.slang (loader.cpp:42)".
+// Width, fill and alignment apply to the whole text, as for a string: "{:>60}".
+template <>
+struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  // NOLINT(readability-identifier-naming)
+{
+    auto format(const aether::core::Error &error, std::format_context &context) const
+    {
+        // TODO-HUMAN: build the text, keep only the file name of error.location, and hand it to the base formatter
+        // so the format spec applies; then remove this comment and the cast.
+        static_cast<void>(error);
+        return std::formatter<std::string_view>::format({}, context);
+    }
+};

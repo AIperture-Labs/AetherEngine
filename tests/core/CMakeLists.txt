@@ -9,6 +9,7 @@ add_doctest(
     SOURCES
         assert.test.cpp
         error.test.cpp
+        error_format.test.cpp
         logger.test.cpp
         types.test.cpp
         version.test.cpp
