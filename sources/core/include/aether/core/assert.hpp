@@ -22,7 +22,7 @@ AETHER_CORE_API void assertionFailed(std::string_view     expression,
                                      const std::string&   message = {});
 
 template <typename... TArgs>
-std::string formatMessage(std::format_string<TArgs...> format, TArgs&&...args)
+std::string formatMessage(std::format_string<TArgs...> format, TArgs&&... args)
 {
     return std::format(format, std::forward<TArgs>(args)...);
 }

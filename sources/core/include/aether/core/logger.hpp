@@ -94,7 +94,7 @@ AETHER_CORE_API std::shared_ptr<ISink> makeConsoleSink();
 AETHER_CORE_API Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path& path);
 
 template <ESeverity S, typename... TArgs>
-void log(const Category& category, LogFormat<std::type_identity_t<TArgs>...> format, TArgs&&...args)
+void log(const Category& category, LogFormat<std::type_identity_t<TArgs>...> format, TArgs&&... args)
 {
     if constexpr (S >= kMinSeverity)
     {

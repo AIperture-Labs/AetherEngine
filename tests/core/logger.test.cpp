@@ -209,7 +209,7 @@ TEST_CASE("the console sink writes formatted lines to std::clog")
 {
     const Category     category{.name = "console"};
     std::ostringstream output;
-    auto              *previous = std::clog.rdbuf(output.rdbuf());
+    auto*              previous = std::clog.rdbuf(output.rdbuf());
     {
         const SinkGuard guard(makeConsoleSink());
         log<ESeverity::Warning>(category, "hello");

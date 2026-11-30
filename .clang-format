@@ -51,8 +51,9 @@ AlignOperands: true
 AlignTrailingComments: true
 
 # Pointers & references
-PointerAlignment: Right
-ReferenceAlignment: Left  # lvalue reference: the & belongs to the type (int& r)
+# C++ style: the * and the & belong to the type (int* p, int& r)
+PointerAlignment: Left
+ReferenceAlignment: Left
 
 # Preprocessor directives indentation: indent directives according to surrounding code
 # Options: None, AfterHash, BeforeHash
