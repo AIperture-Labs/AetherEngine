@@ -21,12 +21,12 @@ cmake --build --preset <preset>
 
 Useful flags:
 
-| Goal | Flag |
-| --- | --- |
-| One target only | `--target <name>` |
-| Limit parallel jobs | `--parallel <n>` |
-| Clean, then build | `--clean-first` |
-| Full command lines | `--verbose` |
+| Goal                | Flag              |
+| ------------------- | ----------------- |
+| One target only     | `--target <name>` |
+| Limit parallel jobs | `--parallel <n>`  |
+| Clean, then build   | `--clean-first`   |
+| Full command lines  | `--verbose`       |
 
 ## 3. Handle failures
 

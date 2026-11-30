@@ -118,13 +118,13 @@ The profile says what is compiled in or out; it is independent of
 (`cmake/helpers/BuildProfile.cmake`) turns it into definitions on `aether_core`,
 which reach every target linking it.
 
-| | Debug | Development | Shipping |
-| --- | --- | --- | --- |
-| Definition | `AETHER_PROFILE_DEBUG` | `AETHER_PROFILE_DEVELOPMENT` | `AETHER_PROFILE_SHIPPING` |
-| Logs (`AETHER_LOG_MIN_SEVERITY`) | all | from `Info` | from `Warning` |
-| `AETHER_ASSERT` | on | on | compiled out |
-| `AETHER_VERIFY` | checks | checks | evaluates only |
-| `AETHER_VALIDATION` (internal validation checks) | `1` | `1` | `0` |
+|                                                  | Debug                  | Development                  | Shipping                  |
+| ------------------------------------------------ | ---------------------- | ---------------------------- | ------------------------- |
+| Definition                                       | `AETHER_PROFILE_DEBUG` | `AETHER_PROFILE_DEVELOPMENT` | `AETHER_PROFILE_SHIPPING` |
+| Logs (`AETHER_LOG_MIN_SEVERITY`)                 | all                    | from `Info`                  | from `Warning`            |
+| `AETHER_ASSERT`                                  | on                     | on                           | compiled out              |
+| `AETHER_VERIFY`                                  | checks                 | checks                       | evaluates only            |
+| `AETHER_VALIDATION` (internal validation checks) | `1`                    | `1`                          | `0`                       |
 
 The presets set it: the `debug` ones use `Debug`, the `release` ones
 `Development`, an optimized build that keeps the logs, assertions and

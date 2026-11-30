@@ -31,12 +31,12 @@ The same diagram is editable in [architecture.drawio](architecture.drawio)
 
 Each module depends only on the modules below it, never the other way.
 
-| Module | Depends on | Content |
-| --- | --- | --- |
-| `core` | the C++23 standard library | Base types, logger, assertions, errors with `std::expected`, memory |
-| `platform` | `core`, SDL3 | The only module talking to the OS: window, events, input, files, time, shared-library loading, Vulkan surface |
-| `render` | `core`, `platform`, Vulkan (volk, VMA) | Instance and device, swapchain, pipelines, frame synchronization, deferred deletion, Slang shaders |
-| `runtime` | `core`, `platform`, `render` | The main loop and the content lifecycle, shared by the hosts: starts the engine, loads and checks the content, runs it, shuts everything down |
+| Module     | Depends on                             | Content                                                                                                                                       |
+| ---------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`     | the C++23 standard library             | Base types, logger, assertions, errors with `std::expected`, memory                                                                           |
+| `platform` | `core`, SDL3                           | The only module talking to the OS: window, events, input, files, time, shared-library loading, Vulkan surface                                 |
+| `render`   | `core`, `platform`, Vulkan (volk, VMA) | Instance and device, swapchain, pipelines, frame synchronization, deferred deletion, Slang shaders                                            |
+| `runtime`  | `core`, `platform`, `render`           | The main loop and the content lifecycle, shared by the hosts: starts the engine, loads and checks the content, runs it, shuts everything down |
 
 ## Hosts and content
 
@@ -120,10 +120,10 @@ executable, a video or audio file…), not a different kind of content.
 The engine is built in one of two modes, set by `BUILD_SHARED_LIBS` (the
 preset):
 
-| Mode | Presets | Engine modules | Content | Used for |
-| --- | --- | --- | --- | --- |
-| Dynamic | `*-shared` | Shared libraries | Shared library, loaded by the host at run time | Development, the editor, later hot reload |
-| Monolithic | The others | Static libraries | Static library, linked into one executable | Shipping |
+| Mode       | Presets    | Engine modules   | Content                                        | Used for                                  |
+| ---------- | ---------- | ---------------- | ---------------------------------------------- | ----------------------------------------- |
+| Dynamic    | `*-shared` | Shared libraries | Shared library, loaded by the host at run time | Development, the editor, later hot reload |
+| Monolithic | The others | Static libraries | Static library, linked into one executable     | Shipping                                  |
 
 In dynamic mode, the generic `player` takes the content library's path on its
 command line. In monolithic mode, `aether_add_module(<name> CONTENT …)` also

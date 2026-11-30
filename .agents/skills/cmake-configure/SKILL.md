@@ -21,9 +21,9 @@ Presets are named `x64-<config>-<toolchain>[-shared]`, all with the Ninja genera
 
 When the user does not name one, default to the debug preset of the host:
 
-| Host | Default preset |
-| --- | --- |
-| Linux | `x64-debug-clang` |
+| Host    | Default preset       |
+| ------- | -------------------- |
+| Linux   | `x64-debug-clang`    |
 | Windows | `x64-debug-clang-cl` |
 
 Use `release` for performance measurements.

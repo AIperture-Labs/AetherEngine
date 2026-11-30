@@ -27,12 +27,12 @@ There are no test presets; point CTest at the binary directory:
 ctest --test-dir out/build/<preset> --output-on-failure
 ```
 
-| Goal | Flag |
-| --- | --- |
+| Goal                   | Flag         |
+| ---------------------- | ------------ |
 | Tests matching a regex | `-R <regex>` |
-| Exclude tests | `-E <regex>` |
-| List without running | `-N` |
-| Parallel run | `-j <n>` |
+| Exclude tests          | `-E <regex>` |
+| List without running   | `-N`         |
+| Parallel run           | `-j <n>`     |
 
 Test names are prefixed with their executable: `<executable>/<test case>`.
 
