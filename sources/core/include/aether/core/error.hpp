@@ -45,7 +45,7 @@ inline std::unexpected<Error> makeError(EErrorCode           code,
 
 // The enumerator's name, e.g. "NotFound".
 [[nodiscard]]
-constexpr std::string_view toString(EErrorCode code) noexcept
+constexpr std::string_view errorCodeName(EErrorCode code) noexcept
 {
     // TODO-HUMAN: return the name of each enumerator with an exhaustive switch, then remove this comment and the cast.
     static_cast<void>(code);

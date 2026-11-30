@@ -12,19 +12,19 @@
 
 namespace aether::core {
 
-TEST_CASE("toString names every error code")
+TEST_CASE("errorCodeName names every error code")
 {
-    CHECK(toString(EErrorCode::Unknown) == "Unknown");
-    CHECK(toString(EErrorCode::InvalidArgument) == "InvalidArgument");
-    CHECK(toString(EErrorCode::NotFound) == "NotFound");
-    CHECK(toString(EErrorCode::OutOfRange) == "OutOfRange");
-    CHECK(toString(EErrorCode::Unsupported) == "Unsupported");
-    CHECK(toString(EErrorCode::IoError) == "IoError");
+    CHECK(errorCodeName(EErrorCode::Unknown) == "Unknown");
+    CHECK(errorCodeName(EErrorCode::InvalidArgument) == "InvalidArgument");
+    CHECK(errorCodeName(EErrorCode::NotFound) == "NotFound");
+    CHECK(errorCodeName(EErrorCode::OutOfRange) == "OutOfRange");
+    CHECK(errorCodeName(EErrorCode::Unsupported) == "Unsupported");
+    CHECK(errorCodeName(EErrorCode::IoError) == "IoError");
 }
 
-TEST_CASE("toString compiles in a constant expression, and gives the same name")
+TEST_CASE("errorCodeName compiles in a constant expression, and gives the same name")
 {
-    constexpr std::string_view kName = toString(EErrorCode::NotFound);
+    constexpr std::string_view kName = errorCodeName(EErrorCode::NotFound);
     CHECK(kName == "NotFound");
 }
 
