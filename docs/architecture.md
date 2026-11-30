@@ -24,7 +24,8 @@ flowchart TD
   core -.-> std["C++23 standard library"]
 ```
 
-The same diagram is editable in [architecture.drawio](architecture.drawio).
+The same diagram is editable in [architecture.drawio](architecture.drawio)
+([open in draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAIperture-Labs%2FAetherEngine%2Fdev%2Fdocs%2Farchitecture.drawio)).
 
 ## Modules
 
