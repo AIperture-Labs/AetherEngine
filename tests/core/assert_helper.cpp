@@ -11,7 +11,7 @@
 // Fails the way its argument says, so that assert.test.cpp can run it as a child process.
 // The format strings of the messages are checked at compile time: std::format cannot throw here.
 // NOLINTNEXTLINE(bugprone-exception-escape)
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     using namespace aether::core;
 
