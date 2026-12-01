@@ -47,9 +47,22 @@ inline std::unexpected<Error> makeError(EErrorCode           code,
 [[nodiscard]]
 constexpr std::string_view errorCodeName(EErrorCode code) noexcept
 {
-    // TODO-HUMAN: return the name of each enumerator with an exhaustive switch, then remove this comment and the cast.
-    static_cast<void>(code);
-    return {};
+    // TODO-AI: review my code specially about return with an unknown error code.
+    switch (code)
+    {
+        case EErrorCode::Unknown:
+            return "Unknown";
+        case EErrorCode::InvalidArgument:
+            return "InvalidArgument";
+        case EErrorCode::NotFound:
+            return "NotFound";
+        case EErrorCode::OutOfRange:
+            return "OutOfRange";
+        case EErrorCode::Unsupported:
+            return "Unsupported";
+        case EErrorCode::IoError:
+            return "IoError";
+    };
 }
 
 }  // namespace aether::core
@@ -61,9 +74,14 @@ struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  /
 {
     auto format(const aether::core::Error &error, std::format_context &context) const
     {
-        // TODO-HUMAN: build the text, keep only the file name of error.location, and hand it to the base formatter
-        // so the format spec applies; then remove this comment and the cast.
-        static_cast<void>(error);
-        return std::formatter<std::string_view>::format({}, context);
+        const std::string_view path = error.location.file_name();
+        const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
+
+        std::string fmtMsg = std::format("{}: {} ({}:{})",
+                                         aether::core::errorCodeName(error.code),
+                                         error.message,
+                                         file,
+                                         error.location.line());
+        return std::formatter<std::string_view>::format(fmtMsg, context);
     }
 };
