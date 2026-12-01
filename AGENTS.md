@@ -60,11 +60,13 @@ Every code change follows the same loop; a task is done only when one pass
 goes through with everything green:
 
 1. Read the matching [coding rules](#coding-rules).
-2. Code the feature, or the fix (a bug starts with a test that reproduces
+2. Name the problem, and choose the solution with
+   [design-patterns.md](.agents/instructions/design-patterns.md).
+3. Code the feature, or the fix (a bug starts with a test that reproduces
    it), following the guide.
-3. Lint, with the language's lint [skill](#skills) (`<language>-lint`).
-4. Test, with the language's test skill (`<language>-test`).
-5. If any step fails, fix and restart from step 2; otherwise, move on.
+4. Lint, with the language's lint [skill](#skills) (`<language>-lint`).
+5. Test, with the language's test skill (`<language>-test`).
+6. If any step fails, fix and restart from step 3; otherwise, move on.
 
 If a language has no lint or test skill, say so instead of skipping the step.
 
