@@ -74,8 +74,8 @@ measurements: #32.
 A module is declared with one CMake function, which builds it in the engine's
 [build mode](architecture.md#build-modes).
 
-`aether_add_module()` (`cmake/helpers/AetherModule.cmake`) is the public one,
-for the content of a project and for plugins:
+`aether_add_module()` (`cmake/helpers/PublicEngineModule.cmake`) is the public
+one, for the content of a project and for plugins:
 
 ```cmake
 aether_add_module(
@@ -98,8 +98,8 @@ aether_add_module(
   `target_link_libraries()` does; linking an engine module brings the
   [build profile](#build-profiles).
 
-`aether_add_engine_module()` (`cmake/helpers/EngineModule.cmake`) declares a
-module of the engine, in `sources/<module>/`:
+`aether_add_engine_module()` (`cmake/helpers/PrivateEngineModule.cmake`)
+declares a module of the engine, in `sources/<module>/`:
 
 ```cmake
 aether_add_engine_module(core SOURCES src/logger.cpp PUBLIC glm::glm)
@@ -114,17 +114,17 @@ warnings as errors and coverage.
 
 The profile says what is compiled in or out; it is independent of
 `CMAKE_BUILD_TYPE`, which only sets the optimisation. One cache variable,
-`AETHER_BUILD_PROFILE`, picks it, and `apply_build_profile()`
+`AETHER_BUILD_PROFILE`, picks it, and `aether_apply_build_profile()`
 (`cmake/helpers/BuildProfile.cmake`) turns it into definitions on `aether_core`,
 which reach every target linking it.
 
-| | Debug | Development | Shipping |
-| --- | --- | --- | --- |
-| Definition | `AETHER_PROFILE_DEBUG` | `AETHER_PROFILE_DEVELOPMENT` | `AETHER_PROFILE_SHIPPING` |
-| Logs (`AETHER_LOG_MIN_SEVERITY`) | all | from `Info` | from `Warning` |
-| `AETHER_ASSERT` | on | on | compiled out |
-| `AETHER_VERIFY` | checks | checks | evaluates only |
-| `AETHER_VALIDATION` (internal validation checks) | `1` | `1` | `0` |
+|                                                  | Debug                  | Development                  | Shipping                  |
+| ------------------------------------------------ | ---------------------- | ---------------------------- | ------------------------- |
+| Definition                                       | `AETHER_PROFILE_DEBUG` | `AETHER_PROFILE_DEVELOPMENT` | `AETHER_PROFILE_SHIPPING` |
+| Logs (`AETHER_LOG_MIN_SEVERITY`)                 | all                    | from `Info`                  | from `Warning`            |
+| `AETHER_ASSERT`                                  | on                     | on                           | compiled out              |
+| `AETHER_VERIFY`                                  | checks                 | checks                       | evaluates only            |
+| `AETHER_VALIDATION` (internal validation checks) | `1`                    | `1`                          | `0`                       |
 
 The presets set it: the `debug` ones use `Debug`, the `release` ones
 `Development`, an optimized build that keeps the logs, assertions and
@@ -175,10 +175,11 @@ The target runs the tests (child processes included, one profile per
 process), prints the `llvm-cov` summary of `sources/`, writes the HTML report
 to `out/build/x64-coverage-clang/coverage/html/` and fails below the minimums:
 lines 85 %, functions 90 %, branches 75 %. They are the cache variables
-`AETHER_COVERAGE_MIN_*` in `cmake/helpers/Coverage.cmake`. The CI `coverage`
-job does the same and uploads the report as an artifact.
+`AETHER_COVERAGE_MIN_*` in `cmake/Config.cmake`. The CI `coverage` job does
+the same and uploads the report as an artifact.
 
 An assertion failure ends the process with a debug trap, which would lose its
 profile: coverage builds write it first (`__llvm_profile_write_file()` in
 `assertionFailed()`). Engine modules and tests are instrumented by their
-CMake function; any other first-party target calls `enable_coverage()`.
+CMake function; any other first-party target calls
+`aether_enable_coverage()`.
