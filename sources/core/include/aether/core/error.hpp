@@ -47,7 +47,6 @@ inline std::unexpected<Error> makeError(EErrorCode           code,
 [[nodiscard]]
 constexpr std::string_view errorCodeName(EErrorCode code) noexcept
 {
-    // TODO-AI: review my code specially about return with an unknown error code.
     switch (code)
     {
         case EErrorCode::Unknown:
@@ -62,13 +61,14 @@ constexpr std::string_view errorCodeName(EErrorCode code) noexcept
             return "Unsupported";
         case EErrorCode::IoError:
             return "IoError";
-    };
+    }
+    std::unreachable();
 }
 
 }  // namespace aether::core
 
 // Formats an Error as "<code>: <message> (<file name>:<line>)", e.g. "NotFound: shader.slang (loader.cpp:42)".
-// Width, fill and alignment apply to the whole text, as for a string: "{:>60}".
+// Width, fill and alignment apply to the whole text, as for a string: "{:>80}".
 template <>
 struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  // NOLINT(readability-identifier-naming)
 {
@@ -77,11 +77,11 @@ struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  /
         const std::string_view path = error.location.file_name();
         const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
 
-        std::string fmtMsg = std::format("{}: {} ({}:{})",
-                                         aether::core::errorCodeName(error.code),
-                                         error.message,
-                                         file,
-                                         error.location.line());
-        return std::formatter<std::string_view>::format(fmtMsg, context);
+        const std::string text = std::format("{}: {} ({}:{})",
+                                             aether::core::errorCodeName(error.code),
+                                             error.message,
+                                             file,
+                                             error.location.line());
+        return std::formatter<std::string_view>::format(text, context);
     }
 };
