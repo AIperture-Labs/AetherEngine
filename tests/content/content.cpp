@@ -4,7 +4,7 @@
 #include <aether/core/version.hpp>
 #include <test_content/export.hpp>
 
-extern "C" TEST_CONTENT_API const char *testContentEngineVersion() noexcept
+extern "C" TEST_CONTENT_API const char* testContentEngineVersion() noexcept
 {
     return aether::core::versionString();
 }

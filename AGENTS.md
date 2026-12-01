@@ -12,7 +12,8 @@ For every agent, on every task:
 4. Thou shalt stop and ask when something is unclear, saying exactly what.
 5. Thou shalt do only what is asked: no hidden feature, no extra option or
    flexibility, except what a `TODO-AI` comment asks (see the
-   [todo-ai](.agents/skills/todo-ai/SKILL.md) skill).
+   [todo-ai](.agents/skills/todo-ai/SKILL.md) skill). A `TODO-HUMAN` is
+   never filled by an agent (see [Learning Mode](#learning-mode)).
 6. Thou shalt not handle errors that cannot happen.
 7. Thou shalt be concise and compact, in writing and in code, without
    repetition, and rewrite in 50 lines what thou wrote in 200.
@@ -75,6 +76,13 @@ its check:
 
 1. [Step] → verify: [check]
 2. [Step] → verify: [check]
+
+## Learning Mode
+
+An issue labelled `owner: human` is an exercise of the maintainer, who writes
+its implementation; the exercises are prepared, followed and graded in the
+maintainer's learning repository, not here. Working on the engine, an agent
+never fills a `TODO-HUMAN`, and changes that code only when asked.
 
 ## Coding Rules
 

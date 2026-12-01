@@ -25,6 +25,9 @@ function(aether_add_doctest)
 
     add_executable(${ARG_NAME} "${main_source}" ${ARG_SOURCES})
     target_link_libraries(${ARG_NAME} PRIVATE doctest::doctest ${ARG_LIBS})
+    # doctest prints the values of a failed check with operator<<, which the MS STL only defines for
+    # std::string_view once <ostream> is complete: doctest includes the standard headers itself.
+    target_compile_definitions(${ARG_NAME} PRIVATE DOCTEST_CONFIG_USE_STD_HEADERS)
     aether_enable_warnings(${ARG_NAME})
     aether_enable_coverage(${ARG_NAME})
     doctest_discover_tests(${ARG_NAME} TEST_PREFIX "${ARG_NAME}/")

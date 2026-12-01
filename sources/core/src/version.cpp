@@ -5,7 +5,7 @@
 
 namespace aether::core {
 
-const char *versionString() noexcept
+const char* versionString() noexcept
 {
     return kVersionString;
 }
