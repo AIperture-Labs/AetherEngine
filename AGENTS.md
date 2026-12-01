@@ -77,9 +77,10 @@ its check:
 
 ## Learning Mode
 
-On an issue labelled `owner: human`, the maintainer implements and the agent
-teaches and reviews: read
-[teaching.md](.agents/instructions/teaching.md) before working on one.
+An issue labelled `owner: human` is an exercise of the maintainer, who writes
+its implementation; the exercises are prepared, followed and graded in the
+maintainer's learning repository, not here. Working on the engine, an agent
+never fills a `TODO-HUMAN`, and changes that code only when asked.
 
 ## Coding Rules
 

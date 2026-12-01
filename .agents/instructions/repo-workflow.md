@@ -94,8 +94,8 @@ labels and what each one covers:
   of a PR.
 - `model: <name>`, one: the model of that agent.
 - `owner: <name>`, at most one: who writes the implementation: `human`
-  (learning mode, see [teaching.md](teaching.md)) or `agent`. No label means
-  `agent`.
+  (learning mode, see [AGENTS.md](../../AGENTS.md#learning-mode)) or `agent`.
+  No label means `agent`.
 
 A new part of the repository, agent or model gets its label, with a
 description and the colour of its family.
