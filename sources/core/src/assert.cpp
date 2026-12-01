@@ -5,6 +5,10 @@
 #include <aether/core/logger.hpp>
 #include <chrono>
 #include <cstdlib>
+#include <format>
+#include <source_location>
+#include <string>
+#include <string_view>
 #include <utility>
 
 #ifdef AETHER_COVERAGE
@@ -21,7 +25,7 @@ constexpr std::string_view kCategory = "assert";
 
 }  // namespace
 
-void assertionFailed(std::string_view expression, std::source_location location, const std::string &message)
+void assertionFailed(std::string_view expression, std::source_location location, const std::string& message)
 {
     auto text = std::format("assertion failed: {}", expression);
     if (!message.empty())

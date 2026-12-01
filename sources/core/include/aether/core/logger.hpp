@@ -50,14 +50,14 @@ struct LogRecord
 class ISink
 {
 public:
-    ISink()                         = default;
-    ISink(const ISink &)            = delete;
-    ISink(ISink &&)                 = delete;
-    ISink &operator=(const ISink &) = delete;
-    ISink &operator=(ISink &&)      = delete;
-    virtual ~ISink()                = default;
+    ISink()                        = default;
+    ISink(const ISink&)            = delete;
+    ISink(ISink&&)                 = delete;
+    ISink& operator=(const ISink&) = delete;
+    ISink& operator=(ISink&&)      = delete;
+    virtual ~ISink()               = default;
 
-    virtual void write(const LogRecord &record) = 0;
+    virtual void write(const LogRecord& record) = 0;
     virtual void flush()                        = 0;
 };
 
@@ -68,7 +68,7 @@ struct LogFormat
     template <typename T>
     // Implicit, so that a log call takes a plain string literal.
     // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor)
-    consteval LogFormat(const T &format, std::source_location location = std::source_location::current()) :
+    consteval LogFormat(const T& format, std::source_location location = std::source_location::current()) :
         format(format), location(location)
     {
     }
@@ -78,23 +78,23 @@ struct LogFormat
 };
 
 AETHER_CORE_API void addSink(std::shared_ptr<ISink> sink);
-AETHER_CORE_API void removeSink(const std::shared_ptr<ISink> &sink);
+AETHER_CORE_API void removeSink(const std::shared_ptr<ISink>& sink);
 
 // Dispatches the record to every sink, then flushes them if it is fatal.
 AETHER_CORE_API void submit(LogRecord record);
 AETHER_CORE_API void flush();
 
 // "<UTC time> [<severity>] [<category>] <message> (<file>:<line>)"
-AETHER_CORE_API std::string formatRecord(const LogRecord &record);
+AETHER_CORE_API std::string formatRecord(const LogRecord& record);
 
 // Writes to std::clog.
 AETHER_CORE_API std::shared_ptr<ISink> makeConsoleSink();
 // Truncates the file; fails with EErrorCode::IoError if it cannot be opened.
 [[nodiscard]]
-AETHER_CORE_API Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path &path);
+AETHER_CORE_API Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path& path);
 
 template <ESeverity S, typename... TArgs>
-void log(const Category &category, LogFormat<std::type_identity_t<TArgs>...> format, TArgs &&...args)
+void log(const Category& category, LogFormat<std::type_identity_t<TArgs>...> format, TArgs&&... args)
 {
     if constexpr (S >= kMinSeverity)
     {
