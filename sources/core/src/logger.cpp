@@ -134,6 +134,8 @@ std::string formatRecord(const LogRecord& record)
 {
     const std::string_view path = record.location.file_name();
     // npos + 1 wraps to 0: a path without a directory is kept whole.
+    // TODO-HUMAN: replace this extraction with aether::core::fileName (<aether/core/path.hpp>), then drop the comment
+    // above if it no longer applies here.
     const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
     return std::format("{:%F %T} [{}] [{}] {} ({}:{})",
                        std::chrono::floor<std::chrono::milliseconds>(record.time),

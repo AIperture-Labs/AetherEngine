@@ -11,6 +11,7 @@ aether_add_doctest(
         error.test.cpp
         error_format.test.cpp
         logger.test.cpp
+        path.test.cpp
         types.test.cpp
         version.test.cpp
     LIBS AetherEngine::core
