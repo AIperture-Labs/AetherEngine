@@ -74,6 +74,7 @@ struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  /
 {
     auto format(const aether::core::Error& error, std::format_context& context) const
     {
+        // TODO-HUMAN: replace this extraction with aether::core::fileName (<aether/core/path.hpp>).
         const std::string_view path = error.location.file_name();
         const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
 
