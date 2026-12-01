@@ -1,7 +1,7 @@
 # Copyright (c) 2026 AIperture-Labs <xavier.beheydt@gmail.com>
 # SPDX-License-Identifier: MPL-2.0
 
-include(AetherModule)
+include(PublicEngineModule)
 include(CompilerWarnings)
 include(Coverage)
 
@@ -14,6 +14,6 @@ function(aether_add_engine_module module)
     set(target aether_${module})
     aether_add_module(${target} INCLUDE_PREFIX aether/${module} ${ARGN})
     add_library(AetherEngine::${module} ALIAS ${target})
-    enable_warnings(${target})
-    enable_coverage(${target})
+    aether_enable_warnings(${target})
+    aether_enable_coverage(${target})
 endfunction()
