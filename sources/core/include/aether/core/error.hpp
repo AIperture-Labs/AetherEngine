@@ -72,7 +72,7 @@ constexpr std::string_view errorCodeName(EErrorCode code) noexcept
 template <>
 struct std::formatter<aether::core::Error> : std::formatter<std::string_view>  // NOLINT(readability-identifier-naming)
 {
-    auto format(const aether::core::Error &error, std::format_context &context) const
+    auto format(const aether::core::Error& error, std::format_context& context) const
     {
         const std::string_view path = error.location.file_name();
         const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
