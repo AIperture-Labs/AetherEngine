@@ -3,17 +3,21 @@
 
 #include <doctest/doctest.h>
 
+#include <aether/core/error.hpp>
 #include <aether/core/logger.hpp>
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cstddef>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <iostream>
 #include <memory>
 #include <regex>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -29,7 +33,7 @@ struct CapturingSink final : ISink
     std::vector<LogRecord> records;
     int                    flushes = 0;
 
-    void write(const LogRecord &record) override
+    void write(const LogRecord& record) override
     {
         records.push_back(record);
     }
@@ -49,10 +53,10 @@ public:
         addSink(m_sink);
     }
 
-    SinkGuard(const SinkGuard &)            = delete;
-    SinkGuard(SinkGuard &&)                 = delete;
-    SinkGuard &operator=(const SinkGuard &) = delete;
-    SinkGuard &operator=(SinkGuard &&)      = delete;
+    SinkGuard(const SinkGuard&)            = delete;
+    SinkGuard(SinkGuard&&)                 = delete;
+    SinkGuard& operator=(const SinkGuard&) = delete;
+    SinkGuard& operator=(SinkGuard&&)      = delete;
 
     ~SinkGuard()
     {
@@ -68,7 +72,7 @@ std::filesystem::path tempLog(std::string_view name)
     return std::filesystem::temp_directory_path() / std::format("aether_core_tests_{}.log", name);
 }
 
-std::vector<std::string> readLines(const std::filesystem::path &path)
+std::vector<std::string> readLines(const std::filesystem::path& path)
 {
     std::ifstream            file(path);
     std::vector<std::string> lines;
@@ -93,7 +97,7 @@ TEST_CASE("a log call submits a record with its severity, category, message, tim
     const auto after = std::chrono::system_clock::now();
 
     REQUIRE(sink->records.size() == 1);
-    const LogRecord &record = sink->records.front();
+    const LogRecord& record = sink->records.front();
     CHECK(record.severity == ESeverity::Warning);
     CHECK(record.category == "test");
     CHECK(record.message == "1 + 2 = 3");
@@ -163,6 +167,7 @@ TEST_CASE("a record is formatted as UTC time, severity, category, message and fi
         .severity = ESeverity::Warning,
         .category = "core",
         .message  = "low memory",
+        // NOLINTNEXTLINE(misc-include-cleaner): the check does not know that <chrono> provides the literals.
         .time     = std::chrono::sys_days{std::chrono::year{2026} / 11 / 8} + 18h + 5min + 24s + 123456us,
         .location = location,
     };
@@ -179,7 +184,7 @@ TEST_CASE("a record is formatted with the lowercase name of its severity")
                                                                        {ESeverity::Warning, "warning"},
                                                                        {ESeverity::Error, "error"},
                                                                        {ESeverity::Fatal, "fatal"}}};
-    for (const auto &[severity, name] : names)
+    for (const auto& [severity, name] : names)
     {
         const LogRecord record{.severity = severity,
                                .category = "core",
@@ -209,7 +214,7 @@ TEST_CASE("the console sink writes formatted lines to std::clog")
 {
     const Category     category{.name = "console"};
     std::ostringstream output;
-    auto              *previous = std::clog.rdbuf(output.rdbuf());
+    auto*              previous = std::clog.rdbuf(output.rdbuf());
     {
         const SinkGuard guard(makeConsoleSink());
         log<ESeverity::Warning>(category, "hello");
@@ -278,7 +283,7 @@ TEST_CASE("concurrent log calls write whole lines that never interleave")
         const std::regex pattern(R"(\S+ \S+ \[warning\] \[threads\] thread \d+ line \d+ \(logger\.test\.cpp:\d+\))");
         CHECK(lines.size() == kThreads * kLines);
         CHECK(std::ranges::all_of(lines,
-                                  [&pattern](const std::string &line) { return std::regex_match(line, pattern); }));
+                                  [&pattern](const std::string& line) { return std::regex_match(line, pattern); }));
     }
     std::filesystem::remove(path);
 }
