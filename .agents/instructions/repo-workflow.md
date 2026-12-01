@@ -85,7 +85,7 @@ repository. An issue is the unit of work handed to an agent: it states its
 goal and how to verify it, and the branch and PR reference it. Prefer issues
 and PRs to plan or to-do files in the repository.
 
-Labels come in three families, one colour each; `gh label list` gives the
+Labels come in four families, one colour each; `gh label list` gives the
 labels and what each one covers:
 
 - `scope: <name>`, one or more: the part of the repository touched. The
@@ -93,6 +93,9 @@ labels and what each one covers:
 - `agent: <name>`, one: the agent suggested by an issue, or that did the work
   of a PR.
 - `model: <name>`, one: the model of that agent.
+- `owner: <name>`, at most one: who writes the implementation: `human`
+  (learning mode, see [teaching.md](teaching.md)) or `agent`. No label means
+  `agent`.
 
 A new part of the repository, agent or model gets its label, with a
 description and the colour of its family.
