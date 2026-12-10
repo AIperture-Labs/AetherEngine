@@ -80,8 +80,7 @@ automation, node graphs, the AI plugin, navigation, large worlds, procedural
 terrain and placement, cinematics, VFX, destruction, Neovim integration,
 test projects, the game, the website.
 
-Coming back when they protect something: CI on Windows, the shared-library
-build in CI, the coverage threshold, Vulkan tests on lavapipe.
+Coming back when they are needed: CI on Windows, Vulkan tests on lavapipe.
 
 ## History
 
