@@ -1,6 +1,8 @@
 // Copyright (c) 2026 AIperture-Labs <xavier.beheydt@gmail.com>
 // SPDX-License-Identifier: MPL-2.0
-// Doc: https://en.cppreference.com/w/cpp/utility/format/format
+// Docs:
+//   - https://en.cppreference.com/w/cpp/utility/format/format
+//   - https://github.com/gabime/spdlog/wiki
 
 #pragma once
 
@@ -8,10 +10,8 @@
 #include <aether/core/export.hpp>
 #include <aether/core/types.hpp>
 #include <atomic>
-#include <chrono>
 #include <filesystem>
 #include <format>
-#include <memory>
 #include <source_location>
 #include <string>
 #include <string_view>
@@ -37,30 +37,6 @@ struct Category
     std::atomic<ESeverity> minSeverity{ESeverity::Trace};
 };
 
-struct LogRecord
-{
-    ESeverity                             severity;
-    std::string_view                      category;
-    std::string                           message;
-    std::chrono::system_clock::time_point time;
-    std::source_location                  location;
-};
-
-// Called one record at a time, under the dispatcher's lock.
-class ISink
-{
-public:
-    ISink()                        = default;
-    ISink(const ISink&)            = delete;
-    ISink(ISink&&)                 = delete;
-    ISink& operator=(const ISink&) = delete;
-    ISink& operator=(ISink&&)      = delete;
-    virtual ~ISink()               = default;
-
-    virtual void write(const LogRecord& record) = 0;
-    virtual void flush()                        = 0;
-};
-
 // A checked format string that also captures the location of the log call.
 template <typename... TArgs>
 struct LogFormat
@@ -77,21 +53,19 @@ struct LogFormat
     std::source_location         location;
 };
 
-AETHER_CORE_API void addSink(std::shared_ptr<ISink> sink);
-AETHER_CORE_API void removeSink(const std::shared_ptr<ISink>& sink);
+// Writes "<UTC time> [<severity>] [<category>] <message> (<file>:<line>)" to the standard error stream, and to
+// the log file if there is one. A fatal record flushes them.
+AETHER_CORE_API void submit(ESeverity            severity,
+                            std::string_view     category,
+                            std::string_view     message,
+                            std::source_location location);
 
-// Dispatches the record to every sink, then flushes them if it is fatal.
-AETHER_CORE_API void submit(LogRecord record);
-AETHER_CORE_API void flush();
-
-// "<UTC time> [<severity>] [<category>] <message> (<file>:<line>)"
-AETHER_CORE_API std::string formatRecord(const LogRecord& record);
-
-// Writes to std::clog.
-AETHER_CORE_API std::shared_ptr<ISink> makeConsoleSink();
-// Truncates the file; fails with EErrorCode::IoError if it cannot be opened.
+// Also writes the logs to this file, truncated; it replaces the previous log file. Fails with EErrorCode::IoError
+// if it cannot be opened.
 [[nodiscard]]
-AETHER_CORE_API Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path& path);
+AETHER_CORE_API Status logToFile(const std::filesystem::path& path);
+
+AETHER_CORE_API void flush();
 
 template <ESeverity S, typename... TArgs>
 void log(const Category& category, LogFormat<std::type_identity_t<TArgs>...> format, TArgs&&... args)
@@ -100,11 +74,7 @@ void log(const Category& category, LogFormat<std::type_identity_t<TArgs>...> for
     {
         if (S >= category.minSeverity.load(std::memory_order_relaxed))
         {
-            submit({S,
-                    category.name,
-                    std::format(format.format, std::forward<TArgs>(args)...),
-                    std::chrono::system_clock::now(),
-                    format.location});
+            submit(S, category.name, std::format(format.format, std::forward<TArgs>(args)...), format.location);
         }
     }
 }

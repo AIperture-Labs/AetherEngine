@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #include <aether/core/assert.hpp>
-#include <aether/core/logger.hpp>
 #include <cstdlib>
 #include <iostream>
 #include <span>
@@ -15,7 +14,6 @@ int main(int argc, char** argv)
 {
     using namespace aether::core;
 
-    addSink(makeConsoleSink());
     const std::span        args(argv, static_cast<std::size_t>(argc));
     const std::string_view mode = args.size() > 1 ? args.subspan(1).front() : "";
     if (mode == "assert")

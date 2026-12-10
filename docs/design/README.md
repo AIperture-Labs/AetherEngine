@@ -8,6 +8,7 @@ is frozen: a choice that changes is corrected in place, with its date.
 | Document | Content |
 | --- | --- |
 | [decisions.md](decisions.md) | The log of choices, grouped by subject |
+| [architecture.md](architecture.md) | The target split into modules, hosts and content, and how they are linked |
 | [open-questions.md](open-questions.md) | Questions not settled yet, and the comparisons to run before choosing |
 
 ## How it works

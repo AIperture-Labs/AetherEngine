@@ -32,10 +32,11 @@ Status: `[ ]` to do, `[~]` in progress, `[x]` done.
 
 ### Phase A: working base
 
-- [ ] **A0 · Bootstrap.** Bring back what already works from
-  AetherEngine-legacy-2: CMake presets (Clang, Ninja), vcpkg submodule and
-  manifest, clang-format, clang-tidy, `AGENTS.md` and `.agents/`, CI on
-  Linux, and `core` (types, logger, assertions, `Error`) with its tests.
+- [x] **A0 · Bootstrap.** Bring back what already works from
+  AetherEngine-legacy-2, trimmed to the minimum: one CMake preset (Clang,
+  Ninja, debug), vcpkg submodule and manifest, clang-format, clang-tidy,
+  `AGENTS.md` and `.agents/`, CI on Linux (formatting, build, tests), and
+  `core` (types, logger on spdlog, assertions, `Error`) with its tests.
   *Done when:* a fresh clone configures, builds and passes the tests, locally
   and in CI.
 - [ ] **A1 · Window and loop.** SDL3 window, event pump, main loop with a
@@ -80,7 +81,9 @@ automation, node graphs, the AI plugin, navigation, large worlds, procedural
 terrain and placement, cinematics, VFX, destruction, Neovim integration,
 test projects, the game, the website.
 
-Coming back when they are needed: CI on Windows, Vulkan tests on lavapipe.
+Coming back when they are needed: the shared-library build, release and
+sanitizer presets, code coverage, clang-tidy in CI, Windows (presets and CI),
+Vulkan tests on lavapipe, the Lua and Python rules for agents.
 
 ## History
 

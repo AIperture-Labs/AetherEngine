@@ -7,8 +7,7 @@ What every contributor needs before writing engine code.
 - Git, with the submodules: `git clone --recurse-submodules` (see
   [dependencies.md](dependencies.md) for vcpkg).
 - CMake 3.31 or newer, and Ninja.
-- A C++23 compiler with `std::expected`: Clang on Linux, `clang-cl` from an
-  x64 Visual Studio developer shell on Windows.
+- A C++23 compiler with `std::expected`: Clang 20 or newer, on Linux.
 - clang-format and clang-tidy from LLVM 23 or newer.
 
 ## Code style
@@ -69,46 +68,52 @@ binaries smaller and rule out any `throw`, but on x64 an exception that is
 never thrown costs almost nothing at run time. The decision waits for
 measurements.
 
-## Modules
+## Build and test
 
-A module is declared with one CMake function, which builds it in the engine's
-[build mode](architecture.md#build-modes).
+One preset, `x64-debug-clang` (Clang, Ninja, static libraries):
 
-`aether_add_module()` (`cmake/helpers/PublicEngineModule.cmake`) is the public
-one, for the content of a project and for plugins:
-
-```cmake
-aether_add_module(
-    my_project CONTENT
-    SOURCES src/my_project.cpp
-    PRIVATE AetherEngine::core
-)
+```sh
+cmake --preset x64-debug-clang -DBUILD_TESTS=ON
+cmake --build --preset x64-debug-clang
+ctest --test-dir out/build/x64-debug-clang --output-on-failure
 ```
 
-- The library is built in C++23 with hidden symbols: `MY_PROJECT_API`, from
-  the generated `<my_project/export.hpp>`, marks what it exports.
-  `INCLUDE_PREFIX <directory>` moves that header to
-  `<directory>/export.hpp`.
-- Public headers are in `include/`, next to the `CMakeLists.txt`.
-- `CONTENT` declares the content of a project: in dynamic mode, a library
-  that the host loads at run time, built into `bin/` next to the engine's
-  libraries; in monolithic mode, a static library (its executable comes with
-  the player).
-- `PUBLIC` and `PRIVATE` list the targets it links, as
-  `target_link_libraries()` does; linking an engine module brings the
-  [build profile](#build-profiles).
+CI runs the same three commands on Linux, and checks the formatting.
 
-`aether_add_engine_module()` (`cmake/helpers/PrivateEngineModule.cmake`)
-declares a module of the engine, in `sources/<module>/`:
+## Modules
+
+An engine module, in `sources/<module>/`, is declared with one CMake function,
+`aether_add_engine_module()` (`cmake/helpers/PrivateEngineModule.cmake`):
 
 ```cmake
 aether_add_engine_module(core SOURCES src/logger.cpp PUBLIC glm::glm)
 ```
 
-It calls `aether_add_module()` for the target `aether_core`, with the alias
-`AetherEngine::core` and the macro `AETHER_CORE_API` in
-`<aether/core/export.hpp>`, then adds what only the engine's own code gets:
-warnings as errors and coverage.
+It gives the target `aether_core`, the alias `AetherEngine::core` and the
+macro `AETHER_CORE_API` in `<aether/core/export.hpp>`, which marks the public
+symbols, and compiles with warnings as errors. Public headers are in
+`include/`, next to the `CMakeLists.txt`. `PUBLIC` and `PRIVATE` list the
+targets it links, as `target_link_libraries()` does.
+
+## Logging
+
+`<aether/core/logger.hpp>`. A module declares a `Category`, and logs through
+the macros, with the syntax of `std::format`:
+
+```cpp
+inline Category kRender{.name = "render"};
+
+AETHER_LOG_INFO(kRender, "swapchain {}x{}", width, height);
+```
+
+Each record is one line, `<UTC time> [<severity>] [<category>] <message>
+(<file>:<line>)`, written to the standard error stream, and to a file after
+`logToFile(path)`. A fatal record flushes them. A category has its own minimum
+severity, and the build profile compiles out the calls below its own.
+
+The backend is [spdlog](https://github.com/gabime/spdlog), private to
+`logger.cpp`: engine code only includes `<aether/core/logger.hpp>`, so the
+backend can change without touching the callers.
 
 ## Build profiles
 
@@ -126,11 +131,10 @@ which reach every target linking it.
 | `AETHER_VERIFY`                                  | checks                 | checks                       | evaluates only            |
 | `AETHER_VALIDATION` (internal validation checks) | `1`                    | `1`                          | `0`                       |
 
-The presets set it: the `debug` ones use `Debug`, the `release` ones
-`Development`, an optimized build that keeps the logs, assertions and
-validation, for performance tests and profiling. `Shipping` has no preset yet;
-pass it, or any other profile, with `-DAETHER_BUILD_PROFILE=<profile>`, for
-instance to measure the final performance.
+The preset uses `Debug`. Pass another profile with
+`-DAETHER_BUILD_PROFILE=<profile>`: `Development` with an optimized build
+keeps the logs, assertions and validation, for performance tests and
+profiling; `Shipping` measures the final performance.
 
 In code, read the profile from `<aether/core/profile.hpp>`: `kBuildProfile`,
 `kAssertionsEnabled` and `kValidationEnabled`. Validation layers and other
@@ -155,31 +159,8 @@ AETHER_UNREACHABLE();
   optimiser hint (`std::unreachable`) in Shipping.
 
 A failure logs a fatal record (the `assert` category, with the expression, the
-message, the file and the line), which flushes the sinks, then breaks into the
+message, the file and the line), which flushes the logs, then breaks into the
 debugger, or kills the process when there is none.
 
 An assertion reports a bug in the code, never an expected failure: those are
 `Result` and `Status` (see above).
-
-## Code coverage
-
-Coverage is measured with Clang source-based coverage on the first-party
-targets (`AETHER_COVERAGE`, off by default), the same way locally and in CI:
-
-```sh
-cmake --preset x64-coverage-clang
-cmake --build --preset x64-coverage-clang --target coverage
-```
-
-The target runs the tests (child processes included, one profile per
-process), prints the `llvm-cov` summary of `sources/`, writes the HTML report
-to `out/build/x64-coverage-clang/coverage/html/` and fails below the minimums:
-lines 85 %, functions 90 %, branches 75 %. They are the cache variables
-`AETHER_COVERAGE_MIN_*` in `cmake/Config.cmake`. The CI `coverage` job does
-the same and uploads the report as an artifact.
-
-An assertion failure ends the process with a debug trap, which would lose its
-profile: coverage builds write it first (`__llvm_profile_write_file()` in
-`assertionFailed()`). Engine modules and tests are instrumented by their
-CMake function; any other first-party target calls
-`aether_enable_coverage()`.

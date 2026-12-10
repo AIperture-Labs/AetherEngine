@@ -17,11 +17,11 @@ Applies to every `CMakeLists.txt` and `.cmake` file in the repo, never to
   (`cmake/helpers/PrivateEngineModule.cmake`), never with `add_library`: it
   gives the target `aether_<module>`, the alias `AetherEngine::<module>` (link
   and consume the alias), hidden symbols with the export macro
-  `AETHER_<MODULE>_API`, warnings as errors and coverage.
+  `AETHER_<MODULE>_API`, and warnings as errors.
 - `aether_add_module()` (`cmake/helpers/PublicEngineModule.cmake`) is the
-  public function, for content and plugins outside the engine tree: it uses
-  no other helper of the engine, and nothing specific to the engine's own
-  code goes in it.
+  part of it that code outside the engine tree will reuse: it uses no other
+  helper of the engine, and nothing specific to the engine's own code goes
+  in it.
 - A module lists the targets it links in the `PUBLIC` and `PRIVATE`
   arguments of the function that declares it, not in a separate
   `target_link_libraries()`.
@@ -29,8 +29,7 @@ Applies to every `CMakeLists.txt` and `.cmake` file in the repo, never to
   (`include_directories`, `add_compile_definitions`, `link_libraries`…).
 - List sources explicitly, one per line; no `file(GLOB)`.
 - A first-party target that no helper declares calls
-  `aether_enable_warnings(<target>)` (`cmake/helpers/CompilerWarnings.cmake`)
-  and `aether_enable_coverage(<target>)` (`cmake/helpers/Coverage.cmake`).
+  `aether_enable_warnings(<target>)` (`cmake/helpers/CompilerWarnings.cmake`).
 - Shared code goes in `cmake/helpers/` (functions) or `cmake/modules/` (find
   and config modules), included by name, not by path.
 - Build options (`option()`, `set(... CACHE ...)`) are declared in

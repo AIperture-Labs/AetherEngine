@@ -29,6 +29,5 @@ function(aether_add_doctest)
     # std::string_view once <ostream> is complete: doctest includes the standard headers itself.
     target_compile_definitions(${ARG_NAME} PRIVATE DOCTEST_CONFIG_USE_STD_HEADERS)
     aether_enable_warnings(${ARG_NAME})
-    aether_enable_coverage(${ARG_NAME})
     doctest_discover_tests(${ARG_NAME} TEST_PREFIX "${ARG_NAME}/")
 endfunction()

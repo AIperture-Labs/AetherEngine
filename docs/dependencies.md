@@ -25,13 +25,9 @@ installed elsewhere, override `toolchainFile` in a `CMakeUserPresets.json`
 
 ## Triplets
 
-The presets select a custom triplet from `cmake/triplets/`, so ports build
-with the same compiler as the engine:
-
-| Host    | Triplet                | Compiler           |
-| ------- | ---------------------- | ------------------ |
-| Linux   | `x64-linux-clang`      | `clang`, `clang++` |
-| Windows | `x64-windows-clang-cl` | `clang-cl`         |
+The preset selects a custom triplet from `cmake/triplets/`,
+`x64-linux-clang`, so ports build with the same compiler as the engine
+(`clang`, `clang++`).
 
 ## Add or update a dependency
 

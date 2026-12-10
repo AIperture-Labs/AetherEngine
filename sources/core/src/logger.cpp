@@ -1,162 +1,118 @@
 // Copyright (c) 2026 AIperture-Labs <xavier.beheydt@gmail.com>
 // SPDX-License-Identifier: MPL-2.0
+// Docs:
+//   - https://github.com/gabime/spdlog/wiki/Custom-formatting
+//   - https://github.com/gabime/spdlog/wiki/Sinks
+
+#include <spdlog/common.h>
+#include <spdlog/logger.h>
+#include <spdlog/pattern_formatter.h>
+#include <spdlog/sinks/basic_file_sink.h>
+#include <spdlog/sinks/dist_sink.h>
+#include <spdlog/sinks/stdout_color_sinks.h>
 
 #include <aether/core/error.hpp>
 #include <aether/core/logger.hpp>
-#include <chrono>
 #include <filesystem>
 #include <format>
-#include <fstream>
-#include <iostream>
 #include <memory>
 #include <mutex>
+#include <source_location>
 #include <string>
 #include <string_view>
 #include <utility>
-#include <vector>
 
 namespace aether::core {
 
 namespace {
 
-// Synchronous: an asynchronous logger replaces this with a queue drained by a thread.
-struct Dispatcher
+// spdlog is the backend, and stays private to this file: the engine logs through <aether/core/logger.hpp> only.
+struct Backend
 {
-    std::mutex                          mutex;
-    std::vector<std::shared_ptr<ISink>> sinks;
+    std::shared_ptr<spdlog::sinks::dist_sink_mt> sinks = std::make_shared<spdlog::sinks::dist_sink_mt>();
+    spdlog::logger                               logger{"aether", sinks};
+    std::mutex                                   fileMutex;
+    spdlog::sink_ptr                             file;
+
+    Backend()
+    {
+        sinks->add_sink(withFormat(std::make_shared<spdlog::sinks::stderr_color_sink_mt>()));
+        logger.set_level(spdlog::level::trace);
+        logger.flush_on(spdlog::level::critical);
+    }
+
+    // "<UTC time> [<severity>] <message> (<file>:<line>)"; the message starts with its category.
+    static spdlog::sink_ptr withFormat(spdlog::sink_ptr sink)
+    {
+        sink->set_formatter(std::make_unique<spdlog::pattern_formatter>("%Y-%m-%d %H:%M:%S.%e [%^%l%$] %v (%s:%#)",
+                                                                        spdlog::pattern_time_type::utc));
+        return sink;
+    }
 };
 
-Dispatcher& dispatcher()
+Backend& backend()
 {
-    static Dispatcher instance;
+    static Backend instance;
     return instance;
 }
 
-std::string_view toString(ESeverity severity)
+spdlog::level::level_enum toLevel(ESeverity severity)
 {
     switch (severity)
     {
         case ESeverity::Trace:
-            return "trace";
+            return spdlog::level::trace;
         case ESeverity::Debug:
-            return "debug";
+            return spdlog::level::debug;
         case ESeverity::Info:
-            return "info";
+            return spdlog::level::info;
         case ESeverity::Warning:
-            return "warning";
+            return spdlog::level::warn;
         case ESeverity::Error:
-            return "error";
+            return spdlog::level::err;
         case ESeverity::Fatal:
-            return "fatal";
+            return spdlog::level::critical;
     }
     std::unreachable();
 }
 
-class ConsoleSink final : public ISink
-{
-public:
-    void write(const LogRecord& record) override
-    {
-        std::clog << formatRecord(record) << '\n';
-    }
-
-    void flush() override
-    {
-        std::clog.flush();
-    }
-};
-
-class FileSink final : public ISink
-{
-public:
-    explicit FileSink(std::ofstream file) : m_file(std::move(file))
-    {
-    }
-
-    void write(const LogRecord& record) override
-    {
-        m_file << formatRecord(record) << '\n';
-    }
-
-    void flush() override
-    {
-        m_file.flush();
-    }
-
-private:
-    std::ofstream m_file;
-};
-
 }  // namespace
 
-void addSink(std::shared_ptr<ISink> sink)
+void submit(ESeverity severity, std::string_view category, std::string_view message, std::source_location location)
 {
-    auto& [mutex, sinks] = dispatcher();
-    const std::scoped_lock lock(mutex);
-    sinks.push_back(std::move(sink));
+    backend().logger.log(
+        spdlog::source_loc{location.file_name(), static_cast<int>(location.line()), location.function_name()},
+        toLevel(severity),
+        std::format("[{}] {}", category, message));
 }
 
-void removeSink(const std::shared_ptr<ISink>& sink)
+Status logToFile(const std::filesystem::path& path)
 {
-    auto& [mutex, sinks] = dispatcher();
-    const std::scoped_lock lock(mutex);
-    std::erase(sinks, sink);
-}
+    spdlog::sink_ptr file;
+    // spdlog reports a file it cannot open with an exception.
+    try
+    {
+        file = Backend::withFormat(std::make_shared<spdlog::sinks::basic_file_sink_mt>(path.string(), true));
+    } catch (const spdlog::spdlog_ex& exception)
+    {
+        return makeError(EErrorCode::IoError,
+                         std::format("cannot open the log file {}: {}", path.string(), exception.what()));
+    }
 
-void submit(LogRecord record)
-{
-    auto& [mutex, sinks] = dispatcher();
-    const std::scoped_lock lock(mutex);
-    for (const auto& sink : sinks)
+    auto&                  state = backend();
+    const std::scoped_lock lock(state.fileMutex);
+    if (state.file)
     {
-        sink->write(record);
+        state.sinks->remove_sink(state.file);
     }
-    if (record.severity == ESeverity::Fatal)
-    {
-        for (const auto& sink : sinks)
-        {
-            sink->flush();
-        }
-    }
+    state.file = std::move(file);
+    state.sinks->add_sink(state.file);
+    return {};
 }
 
 void flush()
 {
-    auto& [mutex, sinks] = dispatcher();
-    const std::scoped_lock lock(mutex);
-    for (const auto& sink : sinks)
-    {
-        sink->flush();
-    }
-}
-
-std::string formatRecord(const LogRecord& record)
-{
-    const std::string_view path = record.location.file_name();
-    // npos + 1 wraps to 0: a path without a directory is kept whole.
-    const std::string_view file = path.substr(path.find_last_of("/\\") + 1);
-    return std::format("{:%F %T} [{}] [{}] {} ({}:{})",
-                       std::chrono::floor<std::chrono::milliseconds>(record.time),
-                       toString(record.severity),
-                       record.category,
-                       record.message,
-                       file,
-                       record.location.line());
-}
-
-std::shared_ptr<ISink> makeConsoleSink()
-{
-    return std::make_shared<ConsoleSink>();
-}
-
-Result<std::shared_ptr<ISink>> makeFileSink(const std::filesystem::path& path)
-{
-    std::ofstream file(path);
-    if (!file)
-    {
-        return makeError(EErrorCode::IoError, std::format("cannot open the log file {}", path.string()));
-    }
-    return std::make_shared<FileSink>(std::move(file));
+    backend().logger.flush();
 }
 
 }  // namespace aether::core

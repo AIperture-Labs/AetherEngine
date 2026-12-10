@@ -20,7 +20,6 @@ include(Config)
 include(BuildProfile)
 include(CompilerWarnings)
 include(CompileCommands)
-include(Coverage)
 include(PrivateEngineModule)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -37,5 +36,3 @@ if(BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
-
-aether_add_coverage_target()

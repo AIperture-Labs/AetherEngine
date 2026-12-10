@@ -13,20 +13,8 @@ Always configure through a preset. Never run `cmake -S . -B <dir>` by hand.
 cmake --list-presets
 ```
 
-Presets are named `x64-<config>-<toolchain>[-shared]`, all with the Ninja generator:
-
-- `<config>`: `debug`, `release`
-- `<toolchain>`: `clang` (Linux), `clang-cl` (Windows); only the presets of the host are listed
-- `-shared`: builds the modules as shared libraries; without it they are static
-
-When the user does not name one, default to the debug preset of the host:
-
-| Host    | Default preset       |
-| ------- | -------------------- |
-| Linux   | `x64-debug-clang`    |
-| Windows | `x64-debug-clang-cl` |
-
-Use `release` for performance measurements.
+There is one preset for now, `x64-debug-clang`: Linux, Clang, Ninja, static libraries, the `Debug`
+build profile. Use it unless the user names another.
 
 ## 2. Configure
 
@@ -34,10 +22,10 @@ Use `release` for performance measurements.
 cmake --preset <preset>
 ```
 
-Pass options with `-D`, for example to switch the library kind without changing preset:
+Pass options with `-D`, for example to build the tests:
 
 ```bash
-cmake --preset <preset> -DBUILD_SHARED_LIBS=ON
+cmake --preset <preset> -DBUILD_TESTS=ON
 ```
 
 Every option is declared in `cmake/Config.cmake`. Read it before passing one; do not invent option
@@ -52,8 +40,7 @@ cmake --preset <preset> --fresh
 The binary directory is `out/build/<preset>/`, ignored by git. The preset exports
 `compile_commands.json` there, and the configure step links it at the repository root
 (`compile_commands.json`, ignored by git), where clangd finds it (`CompilationDatabase: .`). The link
-points to the last configured preset. On Windows without the symlink privilege (Developer Mode or an
-elevated shell), configure warns and skips the link.
+points to the last configured preset.
 
 ## 3. Before and after running it
 
@@ -64,8 +51,6 @@ elevated shell), configure warns and skips the link.
 - A `Could not find toolchain file` error means the submodule is not checked out: run
   `git submodule update --init`.
 - A baseline error means `builtin-baseline` differs from the submodule commit: they move together.
-- `clang-cl` presets must run from an x64 Visual Studio developer shell, where `clang-cl` and the Windows
-  SDK are on the path.
 - On failure, read the **first** error, not the last.
 - Never rename entries in `CMakePresets.json` to get past an error.
 

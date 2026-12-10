@@ -13,7 +13,6 @@ nothing fits, ask instead of adding a top-level directory.
 | `docs/design/`                 | The design: decisions, open questions (see its `README.md`)              |
 | `sources/<module>/`            | An engine module (see [Modules](#modules))                               |
 | `tests/<module>/`              | The unit tests of a module (doctest)                                     |
-| `tests/content/`               | A content module that CI only builds                                     |
 | `.github/workflows/`           | CI (`ci.yml`)                                                            |
 | `.agents/instructions/`        | Agent instructions                                                       |
 | `.agents/instructions/coding/` | Coding rules, one file per language                                      |

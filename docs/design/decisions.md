@@ -12,6 +12,7 @@ repository of that period.
 - **2026-12-11** · Planning: `ROADMAP.md` in this repository, and this folder for the design. No organization plan, no milestones, no GitHub Project.
 - **2026-12-11** · Branches: one long-lived branch, `main`. Work goes through pull requests into `main`, squash-merged. No `dev` branch.
 - **2026-12-11** · CI runs on Linux only for now. Windows stays a target of the engine; its CI job comes back later.
+- **2026-12-11** · Simple first: one build preset (Linux, Clang, debug, static), CI limited to formatting, build and tests, a library instead of in-house code where one fits. Coverage, the shared build, clang-tidy in CI, the Windows presets and the Lua and Python rules come back when a step needs them.
 - **2026-12-11** · The architecture decided in 2026-11 stays valid. Its elements are integrated when a step of the roadmap needs them, and the build configuration and the systems evolve along the way.
 
 ## Project and process
@@ -43,7 +44,7 @@ repository of that period.
 
 ## Core services
 
-- **2026-11-05** · Logging: in-house logger with severities, per-module categories, console and file sinks. The interface is async-ready; a synchronous version first, then a background thread that flushes on fatal errors.
+- **2026-12-11** · Logging: spdlog, behind the engine's own header and `AETHER_LOG_*` macros (severities, per-module categories, console and file). spdlog stays private to `core`, so the backend can change without touching the callers. Synchronous for now; spdlog's asynchronous mode replaces it when a frame needs it. Replaces the in-house logger of 2026-11, to have less code to maintain.
 - **2026-11-09** · Errors: engine code avoids exceptions, so a failure never stops the program: `Result<T>` / `Status` over `std::expected`, the standard APIs that do not throw, out-of-memory is fatal. Building without exceptions is decided after measurements ([legacy-2 #32](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/32)).
 - **2026-11-09** · Memory: the allocator strategy (mimalloc or rpmalloc as global allocator, `std::pmr` frame arenas and pools, no separate container library by default) is chosen from Tracy measurements ([legacy-2 #31](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/31), [legacy-2 #34](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/34)).
 - **2026-11-10** · Validation, like Vulkan's: build profiles (`Debug`, `Development`, `Shipping`) compile checks and logs in or out, with macros in `core` (assertions, log macros that drop their arguments below the minimum severity); the native validation of external libraries is routed to the logger; module APIs get in-house validation layers, enabled at launch without rebuilding and absent from Shipping, designed with the plugin model ([legacy-2 #7](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/7), [legacy-2 #36](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/36)). Vulkan itself uses `VK_LAYER_KHRONOS_validation` outside Shipping, its messages routed to the logger.

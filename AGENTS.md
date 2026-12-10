@@ -87,8 +87,8 @@ never fills a `TODO-HUMAN`, and changes that code only when asked.
 Language-specific rules live in `.agents/instructions/coding/<language>.md`;
 read the matching one before editing a file in that language.
 
-Formatting is owned by the language's formatter (clang-format for C and C++,
-the Python and Lua formatters for theirs). `.editorconfig` sets indentation
+Formatting is owned by the language's formatter (clang-format for C and
+C++). `.editorconfig` sets indentation
 and line length for every file type. For a language with a formatter, it
 takes the same values as the formatter's config, which stays the reference:
 an editor without the formatter installed still gets the basics.
@@ -123,19 +123,9 @@ instead of improvising the command:
 - [cmake-build](.agents/skills/cmake-build/SKILL.md): build a preset or a
   target.
 - [cpp-format](.agents/skills/cpp-format/SKILL.md): format with clang-format.
-- [cpp-coverage](.agents/skills/cpp-coverage/SKILL.md): measure the code coverage
-  and check its minimums (Clang, `llvm-cov`).
 - [cpp-lint](.agents/skills/cpp-lint/SKILL.md): lint with clang-tidy.
 - [cpp-test](.agents/skills/cpp-test/SKILL.md): build and run the tests
   (doctest, CTest), or add some.
-- [lua-format](.agents/skills/lua-format/SKILL.md): format with StyLua.
-- [lua-lint](.agents/skills/lua-lint/SKILL.md): lint with luacheck.
-- [lua-test](.agents/skills/lua-test/SKILL.md): run tests with busted.
-- [python-deps](.agents/skills/python-deps/SKILL.md): install, add or update
-  dependencies (uv).
-- [python-format](.agents/skills/python-format/SKILL.md): format with ruff.
-- [python-lint](.agents/skills/python-lint/SKILL.md): lint with ruff.
-- [python-test](.agents/skills/python-test/SKILL.md): run tests with pytest.
 - [todo-ai](.agents/skills/todo-ai/SKILL.md): resolve the `TODO-AI` comments,
   grouped, one subagent per group.
 - [vibe](.agents/skills/vibe/SKILL.md): delegate a bounded read-only task to

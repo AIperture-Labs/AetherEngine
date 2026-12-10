@@ -23,8 +23,8 @@ struct Run
     std::string output;
 };
 
-// doctest has no death tests: the helper executable fails in a child process, whose stderr (the console sink)
-// goes to a file. std::system and the 2> redirection are the same on Linux and Windows.
+// doctest has no death tests: the helper executable fails in a child process, whose stderr (where the logger
+// writes) goes to a file. std::system and the 2> redirection are the same on Linux and Windows.
 Run runHelper(const std::string& mode)
 {
     const auto output  = std::filesystem::temp_directory_path() / ("aether_assert_" + mode + ".log");
@@ -87,7 +87,7 @@ TEST_CASE("an assertion without a message compiles, and its failure logs the exp
     if constexpr (kAssertionsEnabled)
     {
         CHECK(run.status != 0);
-        CHECK(run.output.contains("[fatal] [assert] assertion failed: argc == 42 (assert_helper.cpp:"));
+        CHECK(run.output.contains("[critical] [assert] assertion failed: argc == 42 (assert_helper.cpp:"));
     }
     else
     {
@@ -101,7 +101,7 @@ TEST_CASE("a failing assertion logs a fatal record with the expression, message 
     if constexpr (kAssertionsEnabled)
     {
         CHECK(run.status != 0);
-        CHECK(run.output.contains("[fatal] [assert] assertion failed: argc == 42: value 7"));
+        CHECK(run.output.contains("[critical] [assert] assertion failed: argc == 42: value 7"));
         CHECK(run.output.contains("assert_helper.cpp:"));
         CHECK_FALSE(run.output.contains("survived"));
     }

@@ -20,7 +20,6 @@ aether_add_doctest(
 add_executable(aether_core_assert_helper assert_helper.cpp)
 target_link_libraries(aether_core_assert_helper PRIVATE AetherEngine::core)
 aether_enable_warnings(aether_core_assert_helper)
-aether_enable_coverage(aether_core_assert_helper)
 add_dependencies(aether_core_tests aether_core_assert_helper)
 target_compile_definitions(
     aether_core_tests
