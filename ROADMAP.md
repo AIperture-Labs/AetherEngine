@@ -45,7 +45,8 @@ Tutorial mode: the code is written simply, in one program, following
 Sascha Willems' [How to Vulkan in 2026](https://www.howtovulkan.com), with
 the [Khronos Vulkan Tutorial](https://docs.vulkan.org/tutorial/latest/00_Introduction.html)
 as reference for the explanations. Vulkan C API, with volk and VMA. No
-render graph and no module split yet.
+render graph and no module split yet, but the code follows the naming
+conventions of [docs/naming.md](docs/naming.md) from the first line.
 
 - [ ] **1.1 · Window and loop.** SDL3 window, event pump, main loop with a
   frame time, clean exit.
