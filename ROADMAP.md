@@ -17,11 +17,12 @@ with the game: a feature is developed when the game needs it.
 2. Each step ends with something that runs and can be shown.
 3. One step at a time.
 4. Ideas come from [docs/ideas/](docs/ideas/README.md), the brainstorming of
-   the project. The global picture of the engine is
-   [docs/architecture.md](docs/architecture.md): it is the direction, not a
+   the project, including the target architecture: it is a direction, not a
    prerequisite.
-5. When a step is done, its feature is documented in `docs/`: what was
-   chosen, why, and how it works.
+5. When a step is done, its feature is documented in `docs/` (what was
+   chosen, why, and how it works), and
+   [docs/architecture.md](docs/architecture.md) is updated to draw the engine
+   as it now is.
 6. Work goes through a pull request into `main`.
 
 ## Steps

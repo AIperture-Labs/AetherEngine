@@ -4,8 +4,8 @@ The brainstorming of AetherEngine: every idea, choice and discussion kept
 since the first restart, one file per subject. None of it is a commitment.
 An idea becomes real when the game needs it: it is then selected as a step
 of the [roadmap](../../ROADMAP.md), confirmed or changed at that moment, and
-documented with the feature in `docs/`. The global picture of the engine is
-[docs/architecture.md](../architecture.md).
+documented with the feature in `docs/`. The engine as it is built is drawn
+in [docs/architecture.md](../architecture.md).
 
 Entries dated 2026-11 come from the organization plan written at the first
 restart. Links to `legacy-2` point to the archived repository of that
@@ -16,6 +16,7 @@ period.
 | File | Subject |
 | --- | --- |
 | [game.md](game.md) | The game, and how it drives the engine |
+| [target-architecture.md](target-architecture.md) | The split imagined in 2026-11: modules, hosts, content, build modes, plugins |
 | [process.md](process.md) | Planning, branches, versions, licensing, priorities |
 | [build-and-tooling.md](build-and-tooling.md) | C++, CMake, vcpkg, compilers, CI, editors and debugger |
 | [core-services.md](core-services.md) | Logging, errors, memory, validation, profiling, math |
