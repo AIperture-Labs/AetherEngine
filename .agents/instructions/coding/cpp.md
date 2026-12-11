@@ -1,6 +1,6 @@
 # C++ coding rules
 
-Applies to every C++ source and header under `sources/` and `tests/`, never
+Applies to every C++ source, header and test under `sources/`, never
 to `extern/`. `.clang-format` and `.clang-tidy` at the root are the source of
 truth.
 
@@ -12,8 +12,12 @@ truth.
 - Names follow [docs/naming.md](../../../docs/naming.md) (kind and scope
   prefixes), checked by clang-tidy; the boolean `b` prefix is checked in
   review.
-- Public headers live under `include/aether/<module>/` and are included with
-  angle brackets: `#include <aether/core/version.hpp>`. The module's own
+- A module's headers, sources and tests sit side by side in
+  `sources/aether/<module>/` (`logger.hpp`, `logger.cpp`, `logger.test.cpp`).
+  Headers are included with angle brackets and their full prefix, also from
+  inside the module: `#include <aether/core/version.hpp>`. A header for the
+  module's own sources only goes in `detail/` and is never included from
+  another module. The module's own
   header comes first, then the others, sorted by clang-format.
 - A file includes every header it uses directly, and only those: it never
   relies on what another header includes, its own header included. Checked

@@ -13,8 +13,7 @@ nothing fits, ask instead of adding a top-level directory.
 | `docs/`                        | Engine documentation (Markdown)                                          |
 | `docs/architecture.md`         | The engine as it is built, drawn in Mermaid, updated with each step      |
 | `docs/ideas/`                  | The brainstorming: ideas, choices discussed, open questions              |
-| `sources/<module>/`            | An engine module (see [Modules](#modules))                               |
-| `tests/<module>/`              | The unit tests of a module (doctest)                                     |
+| `sources/aether/<module>/`     | An engine module, with its tests (see [Modules](#modules))               |
 | `.github/workflows/`           | CI (`ci.yml`)                                                            |
 | `.agents/instructions/`        | Agent instructions                                                       |
 | `.agents/instructions/coding/` | Coding rules, one file per language                                      |
@@ -30,10 +29,12 @@ Root files: `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`,
 
 ## Modules
 
-A module `<name>` is `sources/<name>/` with its public headers under
-`include/aether/<name>/` and its implementation under `src/`. Its tests are
-`tests/<name>/*.test.cpp`. Each directory has its own `CMakeLists.txt`,
-added from the parent one.
+A module `<name>` is one directory, `sources/aether/<name>/`, holding side by
+side its headers (`<file>.hpp`), its sources (`<file>.cpp`), its tests
+(`<file>.test.cpp`) and its `CMakeLists.txt`, added from
+`sources/CMakeLists.txt`. Headers are public; a header meant only for the
+module's own sources goes in `sources/aether/<name>/detail/`, which code
+outside the module never includes.
 
 ## Rules
 

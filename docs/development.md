@@ -82,18 +82,19 @@ CI runs the same three commands on Linux, and checks the formatting.
 
 ## Modules
 
-An engine module, in `sources/<module>/`, is declared with one CMake function,
+An engine module, in `sources/aether/<module>/`, is declared with one CMake function,
 `aether_add_engine_module()` (`cmake/helpers/PrivateEngineModule.cmake`):
 
 ```cmake
-aether_add_engine_module(core SOURCES src/logger.cpp PUBLIC glm::glm)
+aether_add_engine_module(core SOURCES logger.cpp PUBLIC glm::glm)
 ```
 
 It gives the target `aether_core`, the alias `AetherEngine::core` and the
 macro `AETHER_CORE_API` in `<aether/core/export.hpp>`, which marks the public
-symbols, and compiles with warnings as errors. Public headers are in
-`include/`, next to the `CMakeLists.txt`. `PUBLIC` and `PRIVATE` list the
-targets it links, as `target_link_libraries()` does.
+symbols, and compiles with warnings as errors. Headers, sources and tests sit
+side by side in the module's directory, and headers are included as
+`<aether/<module>/<file>.hpp>`. `PUBLIC` and `PRIVATE` list the targets it
+links, as `target_link_libraries()` does.
 
 ## Logging
 

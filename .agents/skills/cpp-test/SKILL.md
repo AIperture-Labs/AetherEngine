@@ -41,9 +41,10 @@ present it as a passing run.
 
 ## 3. Add tests
 
-1. Put sources in `tests/<module>/`, named `*.test.cpp`, one executable per engine module.
-2. Register the executable with `aether_add_doctest()` (`cmake/helpers/Doctest.cmake`) in
-   `tests/<module>/CMakeLists.txt`, and add that directory from `tests/CMakeLists.txt`:
+1. Put sources next to the code they test, in `sources/aether/<module>/`, named `<file>.test.cpp`, one
+   executable per engine module.
+2. Register the executable with `aether_add_doctest()` (`cmake/helpers/Doctest.cmake`) in the
+   `if(BUILD_TESTS)` block of the module's `CMakeLists.txt`:
 
    ```cmake
    aether_add_doctest(

@@ -6,18 +6,22 @@
 
 include(GenerateExportHeader)
 
-# aether_add_module(<name> [INCLUDE_PREFIX <directory>] SOURCES <source>...
+# aether_add_module(<name> [INCLUDE_ROOT <directory>] [INCLUDE_PREFIX <directory>] SOURCES <source>...
 #                   [PUBLIC <target>...] [PRIVATE <target>...])
 #
 # Declare the module <name>: a library in C++23, with hidden symbols and an export macro. It is static, or
 # shared with BUILD_SHARED_LIBS.
 #
-# - Public headers are in include/, next to the calling CMakeLists.txt.
+# - INCLUDE_ROOT is the directory the headers are included from; it defaults to include/, next to the
+#   calling CMakeLists.txt.
 # - <NAME>_API, from the generated <INCLUDE_PREFIX>/export.hpp, marks the exported symbols. INCLUDE_PREFIX
 #   defaults to <name>.
 # - PUBLIC and PRIVATE list the targets it links, as target_link_libraries() does.
 function(aether_add_module name)
-    cmake_parse_arguments(PARSE_ARGV 1 ARG "" "INCLUDE_PREFIX" "SOURCES;PUBLIC;PRIVATE")
+    cmake_parse_arguments(PARSE_ARGV 1 ARG "" "INCLUDE_ROOT;INCLUDE_PREFIX" "SOURCES;PUBLIC;PRIVATE")
+    if(NOT ARG_INCLUDE_ROOT)
+        set(ARG_INCLUDE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    endif()
     if(NOT ARG_INCLUDE_PREFIX)
         set(ARG_INCLUDE_PREFIX "${name}")
     endif()
@@ -46,7 +50,7 @@ function(aether_add_module name)
     target_include_directories(
         ${name}
         PUBLIC
-            "${CMAKE_CURRENT_SOURCE_DIR}/include"
+            "${ARG_INCLUDE_ROOT}"
             "${CMAKE_CURRENT_BINARY_DIR}/include"
     )
 endfunction()

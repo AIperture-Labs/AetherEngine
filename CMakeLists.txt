@@ -30,9 +30,10 @@ if(AETHER_EXPORT_COMPILE_COMMANDS)
     aether_link_compile_commands()
 endif()
 
-add_subdirectory(sources)
-
+# Unit tests live next to the code they test, in each module's directory.
 if(BUILD_TESTS)
     enable_testing()
-    add_subdirectory(tests)
+    include(Doctest)
 endif()
+
+add_subdirectory(sources)
