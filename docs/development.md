@@ -91,10 +91,10 @@ aether_add_engine_module(core SOURCES logger.cpp PUBLIC glm::glm)
 
 It gives the target `aether_core`, the alias `AetherEngine::core` and the
 macro `AETHER_CORE_API` in `<aether/core/export.hpp>`, which marks the public
-symbols, and compiles with warnings as errors. Headers, sources and tests sit
-side by side in the module's directory, and headers are included as
-`<aether/<module>/<file>.hpp>`. `PUBLIC` and `PRIVATE` list the targets it
-links, as `target_link_libraries()` does.
+symbols, and compiles with warnings as errors. Headers and sources sit side
+by side in the module's directory, tests in its `tests/` subdirectory, and
+headers are included as `<aether/<module>/<file>.hpp>`. `PUBLIC` and
+`PRIVATE` list the targets it links, as `target_link_libraries()` does.
 
 ## Logging
 

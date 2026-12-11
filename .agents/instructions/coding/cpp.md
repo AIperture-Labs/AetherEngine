@@ -12,8 +12,9 @@ truth.
 - Names follow [docs/naming.md](../../../docs/naming.md) (kind and scope
   prefixes), checked by clang-tidy; the boolean `b` prefix is checked in
   review.
-- A module's headers, sources and tests sit side by side in
-  `sources/aether/<module>/` (`logger.hpp`, `logger.cpp`, `logger.test.cpp`).
+- A module's headers and sources sit side by side in
+  `sources/aether/<module>/` (`logger.hpp`, `logger.cpp`); its tests are in
+  its `tests/` subdirectory (`tests/logger.test.cpp`).
   Headers are included with angle brackets and their full prefix, also from
   inside the module: `#include <aether/core/version.hpp>`. A header for the
   module's own sources only goes in `private/` and is never included from

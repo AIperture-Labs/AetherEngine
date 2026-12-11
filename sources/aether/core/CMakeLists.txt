@@ -36,17 +36,17 @@ if(BUILD_TESTS)
     aether_add_doctest(
         NAME aether_core_tests
         SOURCES
-            assert.test.cpp
-            error.test.cpp
-            error_format.test.cpp
-            logger.test.cpp
-            types.test.cpp
-            version.test.cpp
+            tests/assert.test.cpp
+            tests/error.test.cpp
+            tests/error_format.test.cpp
+            tests/logger.test.cpp
+            tests/types.test.cpp
+            tests/version.test.cpp
         LIBS AetherEngine::core
     )
 
     # The child process that fails on purpose, run by assert.test.cpp.
-    add_executable(aether_core_assert_helper assert.test_helper.cpp)
+    add_executable(aether_core_assert_helper tests/assert_helper.cpp)
     target_link_libraries(aether_core_assert_helper PRIVATE AetherEngine::core)
     aether_enable_warnings(aether_core_assert_helper)
     add_dependencies(aether_core_tests aether_core_assert_helper)
