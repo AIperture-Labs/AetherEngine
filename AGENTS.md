@@ -11,8 +11,7 @@ For every agent, on every task:
    user's idea.
 4. Thou shalt stop and ask when something is unclear, saying exactly what.
 5. Thou shalt do only what is asked: no hidden feature, no extra option or
-   flexibility. A `TODO-HUMAN` is never filled by an agent (see
-   [Learning Mode](#learning-mode)).
+   flexibility.
 6. Thou shalt not handle errors that cannot happen.
 7. Thou shalt be concise and compact, in writing and in code, without
    repetition, and rewrite in 50 lines what thou wrote in 200.
@@ -43,8 +42,8 @@ commits and PRs. Interactive exchanges with the user use the user's language.
 
 ## Repository Workflow
 
-Branches (`main`, feature branches), worktrees, commits, pull requests,
-releases and tracking (`ROADMAP.md`, `docs/ideas/`): read
+Branches (`main`, feature branches), worktrees, commits, pull requests
+and tracking (`ROADMAP.md`, `docs/ideas/`): read
 [repo-workflow.md](.agents/instructions/repo-workflow.md) before any git,
 branch, commit, PR or issue operation.
 
@@ -79,13 +78,6 @@ its check:
 The code is written by the maintainer and by agents, depending on the
 maintainer's availability: when the maintainer writes, an agent reviews; when
 the maintainer is away, agents write and the maintainer reviews.
-
-## Learning Mode
-
-Code marked `TODO-HUMAN` is an exercise of the maintainer, who writes its
-implementation; the exercises are prepared, followed and graded in the
-maintainer's learning repository, not here. Working on the engine, an agent
-never fills a `TODO-HUMAN`, and changes that code only when asked.
 
 ## Coding Rules
 
@@ -131,21 +123,3 @@ instead of improvising the command:
 - [cpp-lint](.agents/skills/cpp-lint/SKILL.md): lint with clang-tidy.
 - [cpp-test](.agents/skills/cpp-test/SKILL.md): build and run the tests
   (doctest, CTest), or add some.
-
-## New language or feature
-
-Introducing a new language adds both its coding rules
-(`.agents/instructions/coding/<language>.md`) and its skills
-(`.agents/skills/<language>-format`, `-lint`, `-test`).
-
-Introducing a new tool or feature (build system, CI, runtime…) adds its
-skill (`.agents/skills/<tool>-<action>`) and, if it changes where files
-live, updates [repo-layout.md](.agents/instructions/repo-layout.md).
-
-Introducing a new language, file type or tool reviews the repo-wide configs in
-the same change, and adapts them only where the default does not fit:
-`.editorconfig` (indentation, line length), `.gitattributes` (line endings,
-binary files), `.gitignore` (generated outputs and caches), and the formatter
-and linter configs of the language.
-
-Each addition is listed in [Skills](#skills) in the same change.

@@ -1,13 +1,12 @@
 # Repository workflow
 
-Branches, worktrees, commits, pull requests, releases and tracking.
+Branches, worktrees, commits, pull requests and tracking.
 Read this before any git, branch, commit, PR or issue operation.
 
 ## Branches
 
 - `main` — the default and only long-lived branch, protected: no deletion,
-  no force push. It receives the feature and fix branches. Releases are
-  tagged on it.
+  no force push. It receives the feature and fix branches.
 - Never commit directly on `main`.
 - Feature and fix branches — one per change, created from `main`, named
   `<type>/<short-description>` where `<type>` is a Conventional Commits type:
@@ -62,23 +61,12 @@ them only when the user asks.
   keeping) lives in a draft PR, with notes and findings in its description —
   not in a separate Markdown write-up.
 
-## Releases
-
-The project version is `VERSION` in `project()` (`CMakeLists.txt`). Before
-each tag, a `chore(release): vX.Y.Z` PR into `main` sets it to the version
-about to be tagged; the release is tagged by hand as semver `vX.Y.Z` on that
-commit, once CI is green. Never tag unless the user asks.
-
-Pre-releases follow semver: `vX.Y.Z-alpha.N`, then `-beta.N`, then `-rc.N`,
-all before `vX.Y.Z`. `project(VERSION)` only takes numbers, so it holds the
-`X.Y.Z` the pre-release leads to; the label lives in the tag only.
-
 ## Tracking
 
 The plan is [ROADMAP.md](../../ROADMAP.md): its steps and their checkboxes are
 the state of the work. A PR that completes a step ticks it in the same change.
 Steps are added one at a time, when the next feature of the game is chosen with
-Xavier; do not add steps ahead.
+the user; do not add steps ahead.
 
 The ideas of the project live in [docs/ideas/](../../docs/ideas/README.md).
 A new idea or the outcome of a discussion is added to the file of its

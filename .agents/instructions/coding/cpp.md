@@ -18,8 +18,6 @@ truth.
 - A file includes every header it uses directly, and only those: it never
   relies on what another header includes, its own header included. Checked
   by clang-tidy (`misc-include-cleaner`).
-- Public symbols of a shared library carry the module's generated export
-  macro (`AETHER_<MODULE>_API`); everything else stays hidden.
 - Avoid exceptions, so a failure never stops the program and the success
   path stays cheap: a function that can fail returns `Result<T>` or `Status`
   (`aether::core`), is `[[nodiscard]]`, and does not `throw`. Prefer the

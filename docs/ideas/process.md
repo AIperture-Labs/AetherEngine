@@ -12,6 +12,7 @@ Planning, branches, versions, licensing, priorities. Ideas, not commitments: see
 - **2026-12-11** · The architecture of 2026-11 stays the target, kept in [target-architecture.md](target-architecture.md); [docs/architecture.md](../architecture.md) draws only what is built. Its elements are integrated when a step of the roadmap needs them, and the build configuration and the systems evolve along the way.
 - **2026-12-11** · Start in tutorial mode: a quick repository setup (phase 0), then a Vulkan triangle written simply, following Sascha Willems' *How to Vulkan in 2026* with the Khronos tutorial as reference, on the Vulkan C API (volk, VMA). No render graph and no module split before the game needs them. After the triangle, the next steps are chosen together; vkguide.dev is the lead to go further.
 - **2026-12-11** · Blog: articles in Markdown in the `blog/` folder of this repository for now, read on GitHub. The separate `blog` repository (Hugo, GitHub Pages) is set aside.
+- **2026-12-11** · Agent instructions trimmed to what phase 0 and the triangle need. Come back when needed: the release process (version PR, tags, pre-releases; see the 2026-11-08 *Version* entry), the shared-library rules (export macros, hidden symbols, the reusable `aether_add_module()`), the learning mode (`TODO-HUMAN` exercises kept for the maintainer, prepared in the learning repository), and the procedure to add a new language or tool (coding rules, format/lint/test skills, repo-wide configs).
 
 ## Since the first restart (2026-11)
 
