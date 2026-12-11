@@ -39,5 +39,8 @@ period.
   and the old one moves to a *Superseded* section of its file when its
   reason is worth keeping.
 - Annotations go next to the entry they comment on.
+- Research around a feature (articles, talks, libraries compared) goes in
+  the file of its subject, next to the idea; general resources are linked
+  from the `awesome-gamedev` list.
 - When the game needs a feature, it becomes a step of the roadmap; once
   built, its documentation is written in `docs/`.
