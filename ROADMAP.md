@@ -4,83 +4,61 @@ The planning document of the engine. No GitHub Project, no milestones: the
 steps below are the plan, and their checkboxes are the state. Issues are
 optional, for bugs and for ideas to park.
 
-The design of the engine (architecture, choices and the reasons behind them)
-lives in [`docs/design/`](docs/design/README.md). The roadmap says in which
-order that design is built.
-
 ## Goal
 
-Get a working base quickly: a window, a Vulkan renderer that draws, a debug
-UI, logs and tests, building on Linux. Everything else is integrated on top
-of that base, one visible result at a time, and the build configuration and
-the systems evolve as each element comes in.
+AetherEngine is built for a game: 3D, open world, survival and simulation
+in the spirit of DayZ, first and third person, multiplayer. The engine grows
+with the game: a feature is developed when the game needs it.
 
-## Rules
+## How the roadmap is written
 
-1. Each step ends with something that runs and can be shown.
-2. One step at a time. The next step is detailed only when the current one
-   is done.
-3. The architecture in `docs/design/` is the direction, not a prerequisite:
-   an element is integrated when a step needs it.
-4. A choice is recorded in `docs/design/decisions.md` when it is taken, and
-   corrected there when it changes.
-5. Work goes through a pull request into `main`.
+1. The roadmap holds only the steps chosen so far. A new step is added when
+   the next feature of the game is selected, not before.
+2. Each step ends with something that runs and can be shown.
+3. One step at a time.
+4. Ideas come from [docs/ideas/](docs/ideas/README.md), the brainstorming of
+   the project. The global picture of the engine is
+   [docs/architecture.md](docs/architecture.md): it is the direction, not a
+   prerequisite.
+5. When a step is done, its feature is documented in `docs/`: what was
+   chosen, why, and how it works.
+6. Work goes through a pull request into `main`.
 
 ## Steps
 
 Status: `[ ]` to do, `[~]` in progress, `[x]` done.
 
-### Phase A: working base
+### Phase 0: setup
 
-- [ ] **A0 · Bootstrap.** Bring back what already works from
-  AetherEngine-legacy-2: CMake presets (Clang, Ninja), vcpkg submodule and
-  manifest, clang-format, clang-tidy, `AGENTS.md` and `.agents/`, CI on
-  Linux, and `core` (types, logger, assertions, `Error`) with its tests.
-  *Done when:* a fresh clone configures, builds and passes the tests, locally
-  and in CI.
-- [ ] **A1 · Window and loop.** SDL3 window, event pump, main loop with a
-  frame time, clean exit, in one executable.
+- [ ] **Setup.** A quick repository setup: a simple CMake (Clang, Ninja),
+  vcpkg, clang-format and clang-tidy, `AGENTS.md` and `.agents/`, CI on
+  Linux.
+  *Done when:* a fresh clone configures, builds and passes the tests,
+  locally and in CI.
+
+### Phase 1: Vulkan triangle
+
+Tutorial mode: the code is written simply, in one program, following
+Sascha Willems' [How to Vulkan in 2026](https://www.howtovulkan.com), with
+the [Khronos Vulkan Tutorial](https://docs.vulkan.org/tutorial/latest/00_Introduction.html)
+as reference for the explanations. Vulkan C API, with volk and VMA. No
+render graph and no module split yet.
+
+- [ ] **1.1 · Window and loop.** SDL3 window, event pump, main loop with a
+  frame time, clean exit.
   *Done when:* the window opens, resizes and closes without error.
-- [ ] **A2 · Vulkan clear.** Instance, device, swapchain, one pass that
-  clears the screen, resize handling, validation layer messages routed to
-  the logger (volk, VMA).
+- [ ] **1.2 · Vulkan clear.** Instance, device, swapchain, clear the screen,
+  resize handling, validation layer messages in the log.
   *Done when:* the window shows a cleared color, survives a resize, and the
   validation layer reports nothing.
-- [ ] **A3 · Triangle.** Slang shaders compiled at build time, graphics
-  pipeline, frames in flight, deferred deletion.
+- [ ] **1.3 · Triangle.** Slang shaders compiled at build time, graphics
+  pipeline, frames in flight.
   *Done when:* a triangle is drawn and the program shuts down cleanly.
-- [ ] **A4 · Debug UI.** Dear ImGui (docking) on top of the frame: a log
-  console and a frame-time panel.
-  *Done when:* the logs of the engine are readable in the window.
 
-End of phase A: the working base. From here every feature can be seen and
-debugged inside the engine.
+### Next
 
-### Phase B: first real content
-
-- [ ] **B1 · Textured mesh and camera.** Buffers, uniforms, textures, depth,
-  a free camera, a glTF model (fastgltf).
-- [ ] **B2 · Modules and content.** Split what phase A produced into
-  `platform`, `render` and `runtime`, following the module and linking model
-  of the design. Content becomes a module loaded by a `player` host.
-- [ ] **B3 · Editor shell.** Offscreen rendering shown in an ImGui viewport,
-  the same content running in the player and in the editor.
-
-### Phase C: features, each as a demo
-
-Order to confirm when phase B is done: audio basics (miniaudio, Steam Audio,
-synth nodes), Tracy profiling, ray tracing, ECS, Lua scripting, physics.
-
-### Later
-
-Everything else described in `docs/design/decisions.md`, not scheduled:
-advanced rendering, networking, animation, input actions, localization,
-asset pipeline, export, modding, plugins and projects, reflection, Python
-automation, node graphs, the AI plugin, navigation, large worlds, procedural
-terrain and placement, cinematics, VFX, destruction, Neovim integration,
-test projects, the game, the website.
-
-Coming back when they are needed: CI on Windows, Vulkan tests on lavapipe.
+Chosen together once the triangle runs: where the game should go first.
+[vkguide.dev](https://vkguide.dev) is the lead to go further on rendering.
 
 ## History
 
@@ -88,3 +66,7 @@ Coming back when they are needed: CI on Windows, Vulkan tests on lavapipe.
 - 2026-12-11 · Second restart, from an empty repository. Previous code
   archived as AetherEngine-legacy-2. Planning moves from the organization
   plan, milestones and GitHub Project to this file.
+- 2026-12-11 · Re-scoping: the engine is built for the game, the roadmap
+  is written one step at a time, the former design log becomes the ideas
+  folder, and the first steps are a setup and a Vulkan triangle in tutorial
+  mode.
