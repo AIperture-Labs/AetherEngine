@@ -75,11 +75,10 @@ all before `vX.Y.Z`. `project(VERSION)` only takes numbers, so it holds the
 
 ## Tracking
 
-The plan is [ROADMAP.md](../../ROADMAP.md): its steps and their checkboxes
-are the state of the work. No GitHub Project, no milestones. A PR that
-completes a step ticks it in the same change. Steps are added one at a time,
-when the next feature of the game is chosen with Xavier; do not add steps
-ahead.
+The plan is [ROADMAP.md](../../ROADMAP.md): its steps and their checkboxes are
+the state of the work. A PR that completes a step ticks it in the same change.
+Steps are added one at a time, when the next feature of the game is chosen with
+Xavier; do not add steps ahead.
 
 The ideas of the project live in [docs/ideas/](../../docs/ideas/README.md).
 A new idea or the outcome of a discussion is added to the file of its
