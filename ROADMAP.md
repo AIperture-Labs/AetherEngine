@@ -1,8 +1,8 @@
 # AetherEngine roadmap
 
-The planning document of the engine. No GitHub Project, no milestones: the
-steps below are the plan, and their checkboxes are the state. Issues are
-optional, for bugs and for ideas to park.
+The planning document of the engine: the steps below are the plan, and their
+checkboxes are the state. Issues are optional, for bugs and for ideas to
+park.
 
 ## Goal
 
