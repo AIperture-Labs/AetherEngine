@@ -74,6 +74,12 @@ its check:
 1. [Step] → verify: [check]
 2. [Step] → verify: [check]
 
+## Who Writes the Code
+
+The code is written by the maintainer and by agents, depending on the
+maintainer's availability: when the maintainer writes, an agent reviews; when
+the maintainer is away, agents write and the maintainer reviews.
+
 ## Learning Mode
 
 Code marked `TODO-HUMAN` is an exercise of the maintainer, who writes its
