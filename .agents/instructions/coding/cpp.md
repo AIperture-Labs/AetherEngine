@@ -16,7 +16,7 @@ truth.
   `sources/aether/<module>/` (`logger.hpp`, `logger.cpp`, `logger.test.cpp`).
   Headers are included with angle brackets and their full prefix, also from
   inside the module: `#include <aether/core/version.hpp>`. A header for the
-  module's own sources only goes in `detail/` and is never included from
+  module's own sources only goes in `private/` and is never included from
   another module. The module's own
   header comes first, then the others, sorted by clang-format.
 - A file includes every header it uses directly, and only those: it never
