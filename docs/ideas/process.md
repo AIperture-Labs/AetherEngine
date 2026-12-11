@@ -5,7 +5,7 @@ Planning, branches, versions, licensing, priorities. Ideas, not commitments: see
 ## Restart of 2026-12-11
 
 - **2026-12-11** · AetherEngine restarts from an empty repository; the previous one is archived as `AetherEngine-legacy-2` and used as a source to pick from, like `AetherEngine-legacy`.
-- **2026-12-11** · Planning: `ROADMAP.md` in this repository, written one step at a time as game features are selected; this folder keeps the ideas; each feature is documented in `docs/` once built. No decision log, no organization plan, no milestones, no GitHub Project.
+- **2026-12-11** · Planning: `ROADMAP.md` in this repository, written one step at a time as game features are selected; this folder keeps the ideas; each feature is documented in `docs/` once built. No decision log.
 - **2026-12-11** · Branches: one long-lived branch, `main`. Work goes through pull requests into `main`, squash-merged. No `dev` branch.
 - **2026-12-11** · CI runs on Linux only for now. Windows stays a target of the engine; its CI job comes back later.
 - **2026-12-11** · Simple first: one build preset (Linux, Clang, debug, static), CI limited to formatting, build and tests, a library instead of in-house code where one fits. Coverage, the shared build, clang-tidy in CI, the Windows presets and the Lua and Python rules come back when a step needs them.

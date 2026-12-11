@@ -1,8 +1,8 @@
 # AetherEngine roadmap
 
-The planning document of the engine. No GitHub Project, no milestones: the
-steps below are the plan, and their checkboxes are the state. Issues are
-optional, for bugs and for ideas to park.
+The planning document of the engine: the steps below are the plan, and their
+checkboxes are the state. Issues are optional, for bugs and for ideas to
+park.
 
 ## Goal
 
@@ -68,8 +68,7 @@ Chosen together once the triangle runs: where the game should go first.
 
 - 2026-11-05 · First restart. Previous code archived as AetherEngine-legacy.
 - 2026-12-11 · Second restart, from an empty repository. Previous code
-  archived as AetherEngine-legacy-2. Planning moves from the organization
-  plan, milestones and GitHub Project to this file.
+  archived as AetherEngine-legacy-2. Planning moves to this file.
 - 2026-12-11 · Re-scoping: the engine is built for the game, the roadmap
   is written one step at a time, the former design log becomes the ideas
   folder, and the first steps are a setup and a Vulkan triangle in tutorial
