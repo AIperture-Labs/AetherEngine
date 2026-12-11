@@ -1,0 +1,8 @@
+# AI
+
+The AI plugin: inference, motion capture, characters from photos. Ideas, not commitments: see the [index](README.md).
+
+- **2026-11-05** · AI plugin: inference in C++, usable in the editor and in games (ONNX Runtime; ggml family: llama.cpp, whisper.cpp, stable-diffusion.cpp); models managed as assets with ID and version, downloadable from Hugging Face, each with its license checked; ComfyUI-like pipelines as node graphs in the editor for textures, images, 3D, sounds and voices. In games, only lightweight models. Blender/GIMP-like editing tools are a separate long-term track.
+- **2026-11-05** · Motion capture from video: an AI plugin pipeline producing animation assets (pose detection with MediaPipe or an ONNX model, cleanup and foot locking, retargeting to the character skeleton, saved as a regular animation played by ozz), with its own editor tool.
+- **2026-11-11** · Character modeling from photos (AI plugin track): the body is reconstructed as a parametric body model fitted to several photos of the same person, then rigged and used as the base for clothing and soft-body simulation. The pipeline and the base body model are chosen by a benchmark spike ([legacy-2 #43](https://github.com/AIperture-Labs/AetherEngine-legacy-2/issues/43)) against real measurements (see *Prototypes*). The same body then serves as the target of the motion capture from video pipeline, so the spike also checks that it can be driven by video motion estimation and exported as a glTF skeleton for ozz.
+- **2026-12-08** · A small local AI assistant inside the engine, running small local models (Qwen or others, to test on an RTX 4090).

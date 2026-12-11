@@ -2,7 +2,7 @@
 
 Questions not settled yet. Each one is answered when the game needs the
 feature it belongs to; the answer is then documented with that feature, and
-the idea is updated in [ideas.md](ideas.md).
+the idea is updated in its file (see the [index](README.md)).
 
 ## Questions
 
