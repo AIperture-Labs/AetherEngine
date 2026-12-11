@@ -1,11 +1,12 @@
 # Architecture
 
-How the engine is split, how a project plugs into it, and how it is linked.
-This page describes the target, not the current code: the
-[roadmap](../../ROADMAP.md) says what is built so far, and reaches this split
-in phase B. The CMake details below (`*-shared` presets, `CONTENT` modules)
-come back with it. Decisions and their rationale are recorded in
-[decisions.md](decisions.md).
+The global picture of the engine: how it is split, how a project plugs into
+it, and how it is linked. This page describes the target, not the current
+code: the [roadmap](../ROADMAP.md) says what is built so far, and the split
+comes when the game needs it. The CMake details below (`*-shared` presets,
+`CONTENT` modules) come back with it. The ideas behind it are kept in
+[ideas/ideas.md](ideas/ideas.md); this page is updated as the engine
+evolves.
 
 ```mermaid
 flowchart TD
@@ -28,7 +29,7 @@ flowchart TD
 ```
 
 The same diagram is editable in [architecture.drawio](architecture.drawio)
-([open in draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAIperture-Labs%2FAetherEngine%2Fmain%2Fdocs%2Fdesign%2Farchitecture.drawio)).
+([open in draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAIperture-Labs%2FAetherEngine%2Fmain%2Fdocs%2Farchitecture.drawio)).
 
 ## Modules
 

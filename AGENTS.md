@@ -45,7 +45,7 @@ commits and PRs. Interactive exchanges with the user use the user's language.
 ## Repository Workflow
 
 Branches (`main`, feature branches), worktrees, commits, pull requests,
-releases and tracking (`ROADMAP.md`, `docs/design/`): read
+releases and tracking (`ROADMAP.md`, `docs/ideas/`): read
 [repo-workflow.md](.agents/instructions/repo-workflow.md) before any git,
 branch, commit, PR or issue operation.
 

@@ -77,11 +77,15 @@ all before `vX.Y.Z`. `project(VERSION)` only takes numbers, so it holds the
 
 The plan is [ROADMAP.md](../../ROADMAP.md): its steps and their checkboxes
 are the state of the work. No GitHub Project, no milestones. A PR that
-completes a step ticks it in the same change.
+completes a step ticks it in the same change. Steps are added one at a time,
+when the next feature of the game is chosen with Xavier; do not add steps
+ahead.
 
-The design of the engine lives in [docs/design/](../../docs/design/README.md):
-a choice taken or changed during the work is recorded in
-`docs/design/decisions.md` in the same PR.
+The ideas of the project live in [docs/ideas/](../../docs/ideas/README.md).
+A new idea or the outcome of a discussion is added to `docs/ideas/ideas.md`;
+nothing is deleted there. A PR that completes a feature documents it in
+`docs/` (what was chosen, why, how it works) and updates
+[docs/architecture.md](../../docs/architecture.md) when the picture changes.
 
 Issues are optional: for bugs, and for ideas to park. An issue states its
 goal and how to verify it.

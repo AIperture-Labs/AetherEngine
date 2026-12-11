@@ -1,6 +1,8 @@
 # AetherEngine
 
-A C++23 / Vulkan game engine. Restarted in December 2026.
+A C++23 / Vulkan engine, built for a 3D open-world survival game.
+Restarted in December 2026.
 
-- [Roadmap](ROADMAP.md): what is built, in which order.
-- [Design](docs/design/README.md): the architecture and the choices behind it.
+- [Roadmap](ROADMAP.md): the steps chosen so far, one at a time.
+- [Architecture](docs/architecture.md): the global picture of the engine.
+- [Ideas](docs/ideas/README.md): the brainstorming, every idea and choice discussed.
