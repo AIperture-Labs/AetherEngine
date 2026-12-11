@@ -87,7 +87,7 @@ TEST_CASE("an assertion without a message compiles, and its failure logs the exp
     if constexpr (kAssertionsEnabled)
     {
         CHECK(run.status != 0);
-        CHECK(run.output.contains("[critical] [assert] assertion failed: argc == 42 (assert_helper.cpp:"));
+        CHECK(run.output.contains("[critical] [assert] assertion failed: argc == 42 (assert.test_helper.cpp:"));
     }
     else
     {
@@ -102,7 +102,7 @@ TEST_CASE("a failing assertion logs a fatal record with the expression, message 
     {
         CHECK(run.status != 0);
         CHECK(run.output.contains("[critical] [assert] assertion failed: argc == 42: value 7"));
-        CHECK(run.output.contains("assert_helper.cpp:"));
+        CHECK(run.output.contains("assert.test_helper.cpp:"));
         CHECK_FALSE(run.output.contains("survived"));
     }
     else
