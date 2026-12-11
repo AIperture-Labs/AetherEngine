@@ -85,7 +85,8 @@ The ideas of the project live in [docs/ideas/](../../docs/ideas/README.md).
 A new idea or the outcome of a discussion is added to the file of its
 subject (the README is the index); nothing is deleted there. A PR that completes a feature documents it in
 `docs/` (what was chosen, why, how it works) and updates
-[docs/architecture.md](../../docs/architecture.md) when the picture changes.
+[docs/architecture.md](../../docs/architecture.md) so it draws the engine as
+it now is. Diagrams are Mermaid only.
 
 Issues are optional: for bugs, and for ideas to park. An issue states its
 goal and how to verify it.

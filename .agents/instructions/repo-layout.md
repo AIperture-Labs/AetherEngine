@@ -10,7 +10,7 @@ nothing fits, ask instead of adding a top-level directory.
 | `cmake/triplets/`              | vcpkg triplets and their toolchains                                      |
 | `extern/vcpkg/`                | vcpkg, a git submodule pinned to the `builtin-baseline` commit           |
 | `docs/`                        | Engine documentation (Markdown)                                          |
-| `docs/architecture.md`         | The global picture of the engine (target split, linking)                 |
+| `docs/architecture.md`         | The engine as it is built, drawn in Mermaid, updated with each step      |
 | `docs/ideas/`                  | The brainstorming: ideas, choices discussed, open questions              |
 | `sources/<module>/`            | An engine module (see [Modules](#modules))                               |
 | `tests/<module>/`              | The unit tests of a module (doctest)                                     |
