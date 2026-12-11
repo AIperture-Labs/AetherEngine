@@ -9,10 +9,10 @@ nothing fits, ask instead of adding a top-level directory.
 | `cmake/helpers/`               | CMake functions, included by name                                        |
 | `cmake/triplets/`              | vcpkg triplets and their toolchains                                      |
 | `extern/vcpkg/`                | vcpkg, a git submodule pinned to the `builtin-baseline` commit           |
+| `blog/`                        | The development blog, one Markdown file per article                      |
 | `docs/`                        | Engine documentation (Markdown)                                          |
 | `docs/architecture.md`         | The engine as it is built, drawn in Mermaid, updated with each step      |
 | `docs/ideas/`                  | The brainstorming: ideas, choices discussed, open questions              |
-| `docs/blog/`                   | The development blog, one Markdown file per article                      |
 | `sources/<module>/`            | An engine module (see [Modules](#modules))                               |
 | `tests/<module>/`              | The unit tests of a module (doctest)                                     |
 | `.github/workflows/`           | CI (`ci.yml`)                                                            |
