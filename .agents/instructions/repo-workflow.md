@@ -82,8 +82,8 @@ when the next feature of the game is chosen with Xavier; do not add steps
 ahead.
 
 The ideas of the project live in [docs/ideas/](../../docs/ideas/README.md).
-A new idea or the outcome of a discussion is added to `docs/ideas/ideas.md`;
-nothing is deleted there. A PR that completes a feature documents it in
+A new idea or the outcome of a discussion is added to the file of its
+subject (the README is the index); nothing is deleted there. A PR that completes a feature documents it in
 `docs/` (what was chosen, why, how it works) and updates
 [docs/architecture.md](../../docs/architecture.md) when the picture changes.
 

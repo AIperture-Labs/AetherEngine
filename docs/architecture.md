@@ -5,7 +5,7 @@ it, and how it is linked. This page describes the target, not the current
 code: the [roadmap](../ROADMAP.md) says what is built so far, and the split
 comes when the game needs it. The CMake details below (`*-shared` presets,
 `CONTENT` modules) come back with it. The ideas behind it are kept in
-[ideas/ideas.md](ideas/ideas.md); this page is updated as the engine
+[docs/ideas/](ideas/README.md); this page is updated as the engine
 evolves.
 
 ```mermaid
