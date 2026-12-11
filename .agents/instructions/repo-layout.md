@@ -33,7 +33,7 @@ A module `<name>` is one directory, `sources/aether/<name>/`, holding side by
 side its headers (`<file>.hpp`), its sources (`<file>.cpp`), its tests
 (`<file>.test.cpp`) and its `CMakeLists.txt`, added from
 `sources/CMakeLists.txt`. Headers are public; a header meant only for the
-module's own sources goes in `sources/aether/<name>/detail/`, which code
+module's own sources goes in `sources/aether/<name>/private/`, which code
 outside the module never includes.
 
 ## Rules
