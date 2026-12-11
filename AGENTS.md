@@ -11,9 +11,8 @@ For every agent, on every task:
    user's idea.
 4. Thou shalt stop and ask when something is unclear, saying exactly what.
 5. Thou shalt do only what is asked: no hidden feature, no extra option or
-   flexibility, except what a `TODO-AI` comment asks (see the
-   [todo-ai](.agents/skills/todo-ai/SKILL.md) skill). A `TODO-HUMAN` is
-   never filled by an agent (see [Learning Mode](#learning-mode)).
+   flexibility. A `TODO-HUMAN` is never filled by an agent (see
+   [Learning Mode](#learning-mode)).
 6. Thou shalt not handle errors that cannot happen.
 7. Thou shalt be concise and compact, in writing and in code, without
    repetition, and rewrite in 50 lines what thou wrote in 200.
@@ -126,10 +125,6 @@ instead of improvising the command:
 - [cpp-lint](.agents/skills/cpp-lint/SKILL.md): lint with clang-tidy.
 - [cpp-test](.agents/skills/cpp-test/SKILL.md): build and run the tests
   (doctest, CTest), or add some.
-- [todo-ai](.agents/skills/todo-ai/SKILL.md): resolve the `TODO-AI` comments,
-  grouped, one subagent per group.
-- [vibe](.agents/skills/vibe/SKILL.md): delegate a bounded read-only task to
-  Mistral Vibe.
 
 ## New language or feature
 
