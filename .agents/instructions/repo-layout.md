@@ -12,6 +12,7 @@ nothing fits, ask instead of adding a top-level directory.
 | `docs/`                        | Engine documentation (Markdown)                                          |
 | `docs/architecture.md`         | The engine as it is built, drawn in Mermaid, updated with each step      |
 | `docs/ideas/`                  | The brainstorming: ideas, choices discussed, open questions              |
+| `docs/blog/`                   | The development blog, one Markdown file per article                      |
 | `sources/<module>/`            | An engine module (see [Modules](#modules))                               |
 | `tests/<module>/`              | The unit tests of a module (doctest)                                     |
 | `.github/workflows/`           | CI (`ci.yml`)                                                            |
