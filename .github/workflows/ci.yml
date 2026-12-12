@@ -33,7 +33,7 @@ jobs:
           submodules: true
 
       # One cache per vcpkg version and triplet files; its key ends with the hash of its content.
-      - name: Compute the vcpkg cache key
+      - name: Name the vcpkg cache
         id: vcpkg
         run: |
           vcpkg=$(git rev-parse --short HEAD:extern/vcpkg)
@@ -41,8 +41,7 @@ jobs:
           echo "cache=vcpkg-x64-linux-clang-$vcpkg-$triplets" >> "$GITHUB_OUTPUT"
 
       # No exact key: the newest cache of that name is restored.
-      - name: Restore the vcpkg cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: vcpkg-cache
         with:
           path: .vcpkg-cache
@@ -53,8 +52,7 @@ jobs:
         run: cmake --preset x64-debug-clang -DBUILD_TESTS=ON
 
       # vcpkg rebuilds a package when its compiler or a tool changed: save the cache when it added one.
-      - name: Save the vcpkg cache
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: >-
           steps.vcpkg-cache.outputs.cache-matched-key !=
           format('{0}-{1}', steps.vcpkg.outputs.cache, hashFiles('.vcpkg-cache/**'))
