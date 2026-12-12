@@ -31,9 +31,11 @@ Status: `[ ]` to do, `[~]` in progress, `[x]` done.
 
 ### Phase 0: setup
 
-- [ ] **Setup.** A quick repository setup: a simple CMake (Clang, Ninja),
-  vcpkg, clang-format and clang-tidy, `AGENTS.md` and `.agents/`, CI on
-  Linux.
+- [x] **Setup.** A quick repository setup, brought back from
+  AetherEngine-legacy-2 and trimmed: one CMake preset (Clang, Ninja, debug),
+  vcpkg submodule and manifest, clang-format and clang-tidy, `AGENTS.md` and
+  `.agents/`, CI on Linux (formatting, build, tests), and `core` (types,
+  logger on spdlog, assertions, `Error`) with its tests.
   *Done when:* a fresh clone configures, builds and passes the tests,
   locally and in CI.
 
@@ -43,7 +45,8 @@ Tutorial mode: the code is written simply, in one program, following
 Sascha Willems' [How to Vulkan in 2026](https://www.howtovulkan.com), with
 the [Khronos Vulkan Tutorial](https://docs.vulkan.org/tutorial/latest/00_Introduction.html)
 as reference for the explanations. Vulkan C API, with volk and VMA. No
-render graph and no module split yet.
+render graph and no module split yet, but the code follows the naming
+conventions of [docs/naming.md](docs/naming.md) from the first line.
 
 - [ ] **1.1 · Window and loop.** SDL3 window, event pump, main loop with a
   frame time, clean exit.
